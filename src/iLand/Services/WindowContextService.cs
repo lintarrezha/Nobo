@@ -123,6 +123,8 @@ public sealed class WindowContextService : IWindowContextService, IDisposable
 
     public event EventHandler? Changed;
 
+    public event EventHandler? ForegroundWindowChanged;
+
     public WindowContextService(ILogger<WindowContextService> logger)
     {
         _logger = logger;
@@ -176,6 +178,12 @@ public sealed class WindowContextService : IWindowContextService, IDisposable
             if (idObject != NativeMethods.OBJID_WINDOW || idChild != 0 || hwnd == IntPtr.Zero)
             {
                 return;
+            }
+
+            // Window depan berganti atau dipulihkan dari minimize: island perlu menegaskan posisi paling atasnya. Segera, tanpa debounce.
+            if (eventType == NativeMethods.EVENT_SYSTEM_FOREGROUND || eventType == NativeMethods.EVENT_SYSTEM_MINIMIZEEND)
+            {
+                ForegroundWindowChanged?.Invoke(this, EventArgs.Empty);
             }
 
             // Mulai ulang hitung mundur 200 ms.

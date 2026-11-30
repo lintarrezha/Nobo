@@ -1,0 +1,58 @@
+<UserControl x:Class="iLand.Views.SettingsPages.IslandTabsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sc="clr-namespace:iLand.Views.SettingsControls"
+             xmlns:components="clr-namespace:iLand.Views.Components"
+             DataContext="{Binding Island}">
+
+    <!--
+        Sub-halaman Island: tab mana yang tampil di island. Tab yang dimatikan benar-benar mematikan fiturnya. Home selalu aktif.
+        DataContext halaman ini adalah IslandSettingsViewModel (diambil dari pembungkus lewat properti Island), sama untuk ketiga sub-halaman Island.
+        Gaya bernama (Style) memakai DynamicResource karena kamus SettingsTheme.xaml dimuat di SettingsWindow,
+        sedangkan halaman ini dibuat sebelum dipasang ke jendela (StaticResource tidak menemukannya).
+    -->
+
+    <sc:SettingsPageLayout Title="Tabs" Subtitle="Choose which tabs appear on the island. Home is always on.">
+        <StackPanel>
+                <TextBlock Text="Tabs on island" Style="{DynamicResource SettingsSectionTitle}" />
+                <Border Style="{DynamicResource SettingsCard}">
+                    <StackPanel>
+                    <sc:SettingsRow Title="Control" Description="Quick system switches.">
+                        <CheckBox Style="{DynamicResource SettingsToggleStyle}" AutomationProperties.Name="Control tab"
+                                  IsChecked="{Binding ControlTabEnabled}" />
+                    </sc:SettingsRow>
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="Music" Description="Now playing, lyrics, and volume.">
+                        <CheckBox Style="{DynamicResource SettingsToggleStyle}" AutomationProperties.Name="Music tab"
+                                  IsChecked="{Binding MusicTabEnabled}" />
+                    </sc:SettingsRow>
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="Mixer" Description="Volume for each app.">
+                        <CheckBox Style="{DynamicResource SettingsToggleStyle}" AutomationProperties.Name="Mixer tab"
+                                  IsChecked="{Binding MixerTabEnabled}" />
+                    </sc:SettingsRow>
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="Timer" Description="Timer, Pomodoro, and stopwatch.">
+                        <CheckBox Style="{DynamicResource SettingsToggleStyle}" AutomationProperties.Name="Timer tab"
+                                  IsChecked="{Binding TimerTabEnabled}" />
+                    </sc:SettingsRow>
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="Tasks" Description="Your to-do list.">
+                        <CheckBox Style="{DynamicResource SettingsToggleStyle}" AutomationProperties.Name="Tasks tab"
+                                  IsChecked="{Binding TodoTabEnabled}" />
+                    </sc:SettingsRow>
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="Shelf" Description="Files and clipboard history.">
+                        <CheckBox Style="{DynamicResource SettingsToggleStyle}" AutomationProperties.Name="Shelf tab"
+                                  IsChecked="{Binding ShelfTabEnabled}" />
+                    </sc:SettingsRow>
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="Capture" Description="Screenshots and screen recording.">
+                        <CheckBox Style="{DynamicResource SettingsToggleStyle}" AutomationProperties.Name="Capture tab"
+                                  IsChecked="{Binding CaptureTabEnabled}" />
+                    </sc:SettingsRow>
+                    </StackPanel>
+                </Border>
+        </StackPanel>
+    </sc:SettingsPageLayout>
+</UserControl>

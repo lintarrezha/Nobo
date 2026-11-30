@@ -163,6 +163,15 @@ public partial class IslandWindow : Window
         Island.Clip = IslandShapeGeometry.FlatTopBody(bounds.Width, bounds.Height, bottom);
         NotchShape.Data = IslandShapeGeometry.NotchWithEars(bounds.Width, bounds.Height, bottom, IslandEarRadius);
         NotchShape.Margin = Island.Margin; // celah atas ikut animasi Island
+
+        // Lapisan berwarna di atas telinga: geometri penuh yang sama (agar pemetaan warna sama dengan badan), dipotong ke telinga saja.
+        Geometry ears = IslandShapeGeometry.NotchEarsOnly(bounds.Width, bounds.Height, bottom, IslandEarRadius);
+        foreach (var layer in new[] { NotchGlowShape, NotchGlassShape })
+        {
+            layer.Data = NotchShape.Data;
+            layer.Clip = ears;
+            layer.Margin = Island.Margin;
+        }
     }
 
     /// <summary>
@@ -177,11 +186,13 @@ public partial class IslandWindow : Window
         {
             Island.Background = Brushes.Transparent;
             NotchShape.Visibility = Visibility.Visible;
+            NotchLayers.Visibility = Visibility.Visible;
         }
         else
         {
             Island.SetResourceReference(Border.BackgroundProperty, "IslandBrush");
             NotchShape.Visibility = Visibility.Collapsed;
+            NotchLayers.Visibility = Visibility.Collapsed;
             Island.Clip = _islandClip;
         }
 
@@ -297,6 +308,7 @@ public partial class IslandWindow : Window
 
         Island.Opacity = _settingsService.Current.Opacity;
         NotchShape.Opacity = _settingsService.Current.Opacity;
+        NotchLayers.Opacity = _settingsService.Current.Opacity;
         ApplyIslandScale(); // bentuk dan skala dari Settings
 
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;
@@ -334,6 +346,47 @@ public partial class IslandWindow : Window
 
         PositionOnMonitor();
         ApplyState();
+
+        // Island menegaskan ulang posisi paling atasnya setiap kali window depan berganti (lihat ReassertTopmost).
+        _windowContext.ForegroundWindowChanged += OnForegroundWindowChanged;
+
+        AnimateGlassBackdrop();
+    }
+
+    // ---- Latar blur gaya Glass ----
+
+    private static readonly IEasingFunction GlassBackdropEase = new CubicEase { EasingMode = EasingMode.EaseOut };
+
+    /// <summary>
+    /// Memunculkan atau memudarkan latar Glass di badan island dan di telinga Notch (keduanya serempak).
+    /// Masuk: cepat, supaya island yang membuka tidak tampak sebagai kotak hitam kosong. Keluar saat pindah tab: cepat.
+    /// Keluar saat island MENUTUP: selama gerak menutup, supaya island tetap berwarna selagi mengecil dan tidak menghitam lebih dulu.
+    /// </summary>
+    private void AnimateGlassBackdrop()
+    {
+        bool show = _viewModel.ShowGlassBackdrop;
+
+        TimeSpan duration;
+        if (MotionTokens.ReducedMotion)
+        {
+            duration = TimeSpan.FromMilliseconds(120);
+        }
+        else if (show)
+        {
+            duration = TimeSpan.FromMilliseconds(MotionTokens.GlassBackdropInMs);
+        }
+        else if (_viewModel.IsExpanded)
+        {
+            duration = TimeSpan.FromMilliseconds(MotionTokens.GlassBackdropSwapOutMs);
+        }
+        else
+        {
+            duration = Scaled(MotionTokens.CloseMs);
+        }
+
+        var animation = new DoubleAnimation(show ? 1 : 0, duration) { EasingFunction = GlassBackdropEase };
+        GlassBackdropLayer.BeginAnimation(UIElement.OpacityProperty, animation);
+        NotchGlassShape.BeginAnimation(UIElement.OpacityProperty, animation);
     }
 
     protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
@@ -353,13 +406,111 @@ public partial class IslandWindow : Window
         IsVisibleChanged -= OnWindowIsVisibleChanged;
         _viewModel.PointerInsideProbe = null;
         _windowContext.CaptureExclusionSetter = null;
+        _windowContext.ForegroundWindowChanged -= OnForegroundWindowChanged;
+        _topmostTimer?.Stop();
         base.OnClosed(e);
     }
 
     private void OnWindowIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
         _viewModel.SetWindowVisible(IsVisible);
+
+        if (IsVisible)
+        {
+            ReassertTopmost(); // island muncul lagi (misalnya dari tray): pastikan di atas
+        }
     }
+
+    // ---- Menjaga island tetap di lapisan paling atas ----
+    //
+    // Topmost="True" di XAML hanya menempatkan island di kelompok "selalu di atas" SEKALI saat dibuat. Di dalam kelompok itu,
+    // urutannya menurut siapa yang paling baru naik. Jendela lain yang juga "selalu di atas" (atau yang menegaskan dirinya
+    // sendiri) bisa naik di atas island, dan tidak ada yang menaikkannya lagi. Maka island menegaskan ulang HWND_TOPMOST
+    // setiap kali window depan berganti. Berbasis event (tanpa polling), dan hanya satu timer sekali-jalan sesudah event.
+
+    private const int TopmostRetryMs = 250;
+    private DispatcherTimer? _topmostTimer;
+
+    private void OnForegroundWindowChanged(object? sender, EventArgs e)
+    {
+        ReassertTopmost();
+
+        // Window yang baru aktif kadang baru selesai naik atau menegaskan topmost-nya sendiri beberapa saat kemudian: cek sekali lagi.
+        if (_topmostTimer is null)
+        {
+            _topmostTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(TopmostRetryMs) };
+            _topmostTimer.Tick += (_, _) =>
+            {
+                _topmostTimer!.Stop();
+                ReassertTopmost();
+            };
+        }
+
+        _topmostTimer.Stop();
+        _topmostTimer.Start();
+    }
+
+    /// <summary>
+    /// Menaikkan island ke puncak kelompok "selalu di atas" tanpa memindahkan, mengubah ukuran, atau mengaktifkannya.
+    /// Tidak dilakukan saat island tidak terlihat atau sengaja disembunyikan karena aplikasi fullscreen.
+    /// </summary>
+    private void ReassertTopmost()
+    {
+        if (!IsVisible || _viewModel.ShouldHideForFullscreen)
+        {
+            return;
+        }
+
+        IntPtr handle = new WindowInteropHelper(this).Handle;
+        if (handle == IntPtr.Zero)
+        {
+            return;
+        }
+
+        NativeMethods.SetWindowPos(
+            handle, NativeMethods.HWND_TOPMOST, 0, 0, 0, 0,
+            NativeMethods.SWP_NOMOVE | NativeMethods.SWP_NOSIZE | NativeMethods.SWP_NOACTIVATE | NativeMethods.SWP_NOOWNERZORDER);
+
+#if DEBUG
+        LogZOrder(handle);
+#endif
+    }
+
+#if DEBUG
+    /// <summary>
+    /// HANYA Debug: mencatat apakah island masih punya gaya topmost dan berapa window terlihat yang masih di atasnya
+    /// (beserta nama KELAS window, bukan judul), supaya penyebab island tertutup bisa ditunjuk bila masih terjadi.
+    /// </summary>
+    private static void LogZOrder(IntPtr handle)
+    {
+        int exStyle = NativeMethods.GetWindowLong(handle, NativeMethods.GWL_EXSTYLE);
+        bool hasTopmostFlag = (exStyle & NativeMethods.WS_EX_TOPMOST) != 0;
+
+        int above = 0;
+        var classes = new List<string>();
+        IntPtr current = NativeMethods.GetWindow(handle, NativeMethods.GW_HWNDPREV);
+
+        for (int guard = 0; current != IntPtr.Zero && guard < 400; guard++)
+        {
+            if (NativeMethods.IsWindowVisible(current))
+            {
+                above++;
+                if (classes.Count < 3)
+                {
+                    var name = new System.Text.StringBuilder(64);
+                    NativeMethods.GetClassName(current, name, name.Capacity);
+                    classes.Add(name.ToString());
+                }
+            }
+
+            current = NativeMethods.GetWindow(current, NativeMethods.GW_HWNDPREV);
+        }
+
+        Serilog.Log.Debug(
+            "Island z-order: topmostFlag={Topmost}, visibleWindowsAbove={Above}, firstClasses={Classes}",
+            hasTopmostFlag, above, string.Join(",", classes));
+    }
+#endif
 
     // ---- Input keyboard (hanya saat kotak teks diklik) ----
 
@@ -498,6 +649,10 @@ public partial class IslandWindow : Window
             case nameof(IslandViewModel.IsIdleHidden):
             case nameof(IslandViewModel.OverlayRevision): // jenis atau teks overlay berganti saat sudah tampil: ukuran dihitung ulang
                 ApplyState();
+                break;
+
+            case nameof(IslandViewModel.ShowGlassBackdrop):
+                AnimateGlassBackdrop();
                 break;
 
             case nameof(IslandViewModel.ShouldHideForFullscreen):
@@ -780,6 +935,70 @@ public partial class IslandWindow : Window
         panel.Opacity = 1;
         panel.IsHitTestVisible = true;
         panel.ClearValue(UIElement.CacheModeProperty); // cache hanya selama crossfade
+        UnpinPanelSize(index, panel);
+    }
+
+    // ---- Mengunci ukuran panel yang sedang pergi ----
+
+    /// <summary>
+    /// Nilai lokal Width, Height, HorizontalAlignment, dan VerticalAlignment sebuah panel sebelum dikunci (UnsetValue = tidak ada),
+    /// agar bisa dikembalikan persis seperti semula.
+    /// </summary>
+    private sealed record PanelPin(object Width, object Height, object Horizontal, object Vertical);
+
+    private readonly Dictionary<int, PanelPin> _pinnedPanels = new();
+
+    /// <summary>
+    /// Saat tab berpindah, ukuran isi tab langsung dikunci ke ukuran tab BARU (FreezeExpandedContentSize). Tanpa pengunci ini,
+    /// panel LAMA yang sedang memudar ikut ditata ulang di ruang baru: isinya bergeser turun atau menciut selagi memudar.
+    /// Itu yang terlihat seperti isi yang "memantul" atau "bertabrakan". Maka panel yang pergi dikunci pada ukurannya sekarang,
+    /// rata kiri atas, sampai selesai memudar (ResetPanel mengembalikannya).
+    /// </summary>
+    private void PinPanelSize(int index, UIElement panel)
+    {
+        if (panel is not FrameworkElement element
+            || _pinnedPanels.ContainsKey(index)
+            || element.ActualWidth <= 0
+            || element.ActualHeight <= 0)
+        {
+            return;
+        }
+
+        _pinnedPanels[index] = new PanelPin(
+            element.ReadLocalValue(FrameworkElement.WidthProperty),
+            element.ReadLocalValue(FrameworkElement.HeightProperty),
+            element.ReadLocalValue(FrameworkElement.HorizontalAlignmentProperty),
+            element.ReadLocalValue(FrameworkElement.VerticalAlignmentProperty));
+
+        element.Width = element.ActualWidth;
+        element.Height = element.ActualHeight;
+        element.HorizontalAlignment = HorizontalAlignment.Left;
+        element.VerticalAlignment = VerticalAlignment.Top;
+    }
+
+    private void UnpinPanelSize(int index, UIElement panel)
+    {
+        if (panel is not FrameworkElement element || !_pinnedPanels.Remove(index, out PanelPin? pin))
+        {
+            return;
+        }
+
+        RestoreLocalValue(element, FrameworkElement.WidthProperty, pin.Width);
+        RestoreLocalValue(element, FrameworkElement.HeightProperty, pin.Height);
+        RestoreLocalValue(element, FrameworkElement.HorizontalAlignmentProperty, pin.Horizontal);
+        RestoreLocalValue(element, FrameworkElement.VerticalAlignmentProperty, pin.Vertical);
+    }
+
+    private static void RestoreLocalValue(DependencyObject target, DependencyProperty property, object original)
+    {
+        if (original == DependencyProperty.UnsetValue)
+        {
+            target.ClearValue(property);
+        }
+        else
+        {
+            target.SetValue(property, original);
+        }
     }
 
     /// <summary>
@@ -823,6 +1042,7 @@ public partial class IslandWindow : Window
         int version = ++_tabPanelVersion[index];
 
         panel.IsHitTestVisible = false; // panel yang sedang pergi tidak boleh bisa diklik
+        PinPanelSize(index, panel);     // isi panel yang pergi tidak boleh ikut bergeser saat ukuran isi tab berubah
 
         // Tanpa nilai awal: memudar dimulai dari transparansi panel saat ini,
         // jadi tetap mulus walaupun panel ini sedang di tengah gerak masuk.
@@ -871,6 +1091,8 @@ public partial class IslandWindow : Window
         {
             return;
         }
+
+        UnpinPanelSize(index, panel); // bila panel ini sedang dalam gerak keluar lalu dipilih lagi
 
         bool reduced = MotionTokens.ReducedMotion;
         TimeSpan delay = reduced ? TimeSpan.Zero : Scaled(MotionTokens.ContentInDelayMs);
@@ -1108,6 +1330,7 @@ public partial class IslandWindow : Window
     {
         Island.Opacity = _settingsService.Current.Opacity;
         NotchShape.Opacity = _settingsService.Current.Opacity;
+        NotchLayers.Opacity = _settingsService.Current.Opacity;
 
         ApplyCaptureVisibility();
         ApplyTabBarVisibility();

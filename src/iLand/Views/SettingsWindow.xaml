@@ -2,16 +2,17 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:iLand.ViewModels"
+        xmlns:helpers="clr-namespace:iLand.Helpers"
         xmlns:sc="clr-namespace:iLand.Views.SettingsControls"
         xmlns:pages="clr-namespace:iLand.Views.SettingsPages"
         Title="iLand Settings"
-        Width="860" Height="620"
-        MinWidth="720" MinHeight="520"
+        Width="1000" Height="680"
+        MinWidth="860" MinHeight="560"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource SettingsWindowBrush}">
 
     <!--
-        Jendela Settings: menu samping (220 px) dan area halaman. Bingkai dan title bar asli Windows yang digelapkan.
+        Jendela Settings: menu samping (216 px) dan area halaman. Bingkai Windows asli, title bar diterangkan (gaya terang).
         Kamus gaya SettingsTheme.xaml dimuat di sini saja (bukan di App.xaml).
         Halaman dipilih lewat DataTemplate: tipe ViewModel halaman menentukan tampilannya. Halaman dibuat saat dibuka.
         Teks UI dalam bahasa Inggris, komentar dalam bahasa Indonesia.
@@ -22,8 +23,14 @@
                 <ResourceDictionary Source="/Resources/SettingsTheme.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <DataTemplate DataType="{x:Type vm:IslandSettingsViewModel}">
-                <pages:IslandPage />
+            <DataTemplate DataType="{x:Type vm:IslandDisplayPageModel}">
+                <pages:IslandDisplayPage />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:IslandTabsPageModel}">
+                <pages:IslandTabsPage />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:IslandBehaviorPageModel}">
+                <pages:IslandBehaviorPage />
             </DataTemplate>
             <DataTemplate DataType="{x:Type vm:MusicSettingsViewModel}">
                 <pages:MusicPage />
@@ -45,35 +52,65 @@
 
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="216" />
             <ColumnDefinition Width="1" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
         <!-- ===== Menu samping ===== -->
-        <StackPanel Grid.Column="0" Margin="12,22,12,0">
-            <TextBlock Text="iLand" Margin="14,2,0,22" FontSize="17" FontWeight="Bold"
-                       Foreground="{DynamicResource TextPrimaryBrush}" />
+        <Border Grid.Column="0" Background="{DynamicResource SettingsSidebarBrush}" />
+        <Grid Grid.Column="0" Margin="12,22,12,16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
 
-            <Grid>
-                <!-- Pil putih yang meluncur ke item terpilih (digerakkan SettingsWindow.xaml.cs). Tingginya sama dengan item (36). -->
-                <Border x:Name="NavIndicator" Height="36" CornerRadius="18" VerticalAlignment="Top"
-                        Background="{DynamicResource TextPrimaryBrush}" Visibility="Collapsed">
-                    <Border.RenderTransform>
-                        <TranslateTransform x:Name="NavIndicatorShift" Y="0" />
-                    </Border.RenderTransform>
-                </Border>
+            <StackPanel Grid.Row="0">
+                <TextBlock Text="iLand" Margin="10,2,0,18" FontSize="17" FontWeight="Bold"
+                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <Grid x:Name="NavHost">
+                    <!-- Pil putih dengan bayangan halus yang meluncur ke item terpilih. Posisi dan tingginya dihitung dari item yang
+                         sebenarnya (SettingsWindow.xaml.cs), jadi item berbeda tinggi atau sub-item tidak merusak posisi. -->
+                    <Border x:Name="NavIndicator" Height="34" CornerRadius="9" VerticalAlignment="Top" HorizontalAlignment="Left"
+                            Background="White" Visibility="Collapsed">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="3" ShadowDepth="1" Direction="270" Opacity="0.14" Color="#000000" />
+                        </Border.Effect>
+                        <Border.RenderTransform>
+                            <TranslateTransform x:Name="NavIndicatorShift" X="0" Y="0" />
+                        </Border.RenderTransform>
+                    </Border>
+                    <ListBox x:Name="Nav"
+                             Style="{StaticResource SettingsNavListStyle}"
+                             AutomationProperties.Name="Settings pages"
+                             ItemsSource="{Binding Items}"
+                             SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                             SelectionChanged="Nav_SelectionChanged">
+                        <ListBox.ItemContainerStyleSelector>
+                            <sc:SettingsNavStyleSelector ItemStyle="{StaticResource SettingsNavItemStyle}"
+                                                         ChildStyle="{StaticResource SettingsNavChildStyle}" />
+                        </ListBox.ItemContainerStyleSelector>
+                    </ListBox>
+                </Grid>
+            </StackPanel>
 
-                <ListBox x:Name="Nav"
-                         Style="{StaticResource SettingsNavListStyle}"
-                         ItemContainerStyle="{StaticResource SettingsNavItemStyle}"
-                         AutomationProperties.Name="Settings pages"
-                         ItemsSource="{Binding Items}"
-                         SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
-                         SelectionChanged="Nav_SelectionChanged" />
-            </Grid>
-        </StackPanel>
-
+            <!-- Bagian bawah menu: Support dan Check for updates nonaktif sampai repositori GitHub dan halaman donasi ada
+                 (sama dengan kartu di halaman General dan About), lalu versi aplikasi. -->
+            <StackPanel Grid.Row="2">
+                <Button Content="Support" Style="{StaticResource SettingsSecondaryButtonStyle}" IsEnabled="False"
+                        HorizontalAlignment="Stretch" Margin="0,0,0,6"
+                        ToolTip="Available after the first release" ToolTipService.ShowOnDisabled="True"
+                        AutomationProperties.Name="Support (available after the first release)" />
+                <Button Content="Check for updates" Style="{StaticResource SettingsSecondaryButtonStyle}" IsEnabled="False"
+                        HorizontalAlignment="Stretch"
+                        ToolTip="Available after the first release" ToolTipService.ShowOnDisabled="True"
+                        AutomationProperties.Name="Check for updates (available after the first release)" />
+                <TextBlock Margin="10,10,0,0" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}">
+                    <Run Text="Version " /><Run Text="{x:Static helpers:AppInfo.Version}" />
+                </TextBlock>
+            </StackPanel>
+        </Grid>
         <Border Grid.Column="1" Background="{StaticResource SettingsDividerBrush}" />
 
         <!-- ===== Halaman ===== -->

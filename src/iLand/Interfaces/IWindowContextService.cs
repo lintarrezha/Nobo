@@ -44,6 +44,12 @@ public interface IWindowContextService
     event EventHandler? Changed;
 
     /// <summary>
+    /// Dipanggil SEGERA (di UI thread, tanpa jeda) saat window depan berganti atau sebuah window dipulihkan dari minimize.
+    /// Dipakai island untuk menegaskan ulang posisinya di lapisan paling atas.
+    /// </summary>
+    event EventHandler? ForegroundWindowChanged;
+
+    /// <summary>
     /// Beri tahu area pill island NORMAL (dalam PIKSEL layar), yaitu tempat island biasanya berada.
     /// Dipanggil oleh window island setiap kali posisinya berubah.
     /// </summary>

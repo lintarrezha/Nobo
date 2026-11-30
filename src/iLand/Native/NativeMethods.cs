@@ -39,6 +39,17 @@ internal static class NativeMethods
     public const uint SWP_NOSIZE = 0x0001;
     public const uint SWP_NOZORDER = 0x0004;
     public const uint SWP_NOACTIVATE = 0x0010;
+    public const uint SWP_NOMOVE = 0x0002;
+    public const uint SWP_NOOWNERZORDER = 0x0200;
+
+    /// <summary>Gaya window "selalu di atas". Dibaca hanya untuk diagnostik di build Debug.</summary>
+    public const int WS_EX_TOPMOST = 0x00000008;
+
+    /// <summary>GetWindow: window tepat DI ATAS window ini dalam urutan lapisan (z-order).</summary>
+    public const uint GW_HWNDPREV = 3;
+
+    [DllImport("user32.dll")]
+    public static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
 
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]

@@ -131,8 +131,8 @@ public partial class SegmentedControl : UserControl
             int index = i;
             SegmentsGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
-            TextBlock normal = CreateLabel(names[i], (Brush)FindResource("TextPrimaryBrush"));
-            TextBlock active = CreateLabel(names[i], (Brush)FindResource("IslandBrush"));
+            TextBlock normal = CreateLabel(names[i], "SegmentTextBrush");
+            TextBlock active = CreateLabel(names[i], "SegmentActiveTextBrush");
             bool selected = index == SelectedIndex;
             normal.Opacity = selected ? 0 : 0.6;
             active.Opacity = selected ? 1 : 0;
@@ -172,17 +172,20 @@ public partial class SegmentedControl : UserControl
         MoveIndicator(animate: false);
     }
 
-    private static TextBlock CreateLabel(string text, Brush brush)
+    // Warna lewat SetResourceReference (DynamicResource): Rebuild() sering jalan saat kontrol belum masuk visual tree,
+    // dan FindResource saat itu hanya melihat kamus aplikasi, bukan kamus jendela Settings.
+    private static TextBlock CreateLabel(string text, string brushKey)
     {
-        return new TextBlock
+        var label = new TextBlock
         {
             Text = text,
             FontSize = 12,
             FontWeight = FontWeights.SemiBold,
-            Foreground = brush,
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center
         };
+        label.SetResourceReference(TextBlock.ForegroundProperty, brushKey);
+        return label;
     }
 
     private void SegmentsGrid_SizeChanged(object sender, SizeChangedEventArgs e)

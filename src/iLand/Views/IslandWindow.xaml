@@ -180,6 +180,46 @@
                 <Path x:Name="NotchShape" Fill="{StaticResource IslandBrush}" IsHitTestVisible="False"
                       Canvas.Left="0" Canvas.Top="0" Visibility="Collapsed" />
             </Canvas>
+
+            <!--
+                Bentuk Notch: telinga berada di luar badan island, jadi tidak ikut tertutup cahaya sampul (AccentGlow) dan latar blur Glass
+                yang digambar di dalam badan. Tanpa lapisan ini telinga tetap hitam polos dan terlihat seperti tempelan.
+                Dua Path ini memakai geometri yang sama dengan NotchShape agar pemetaan warnanya sama dengan badan, tetapi di-Clip hanya
+                ke kedua telinga (IslandWindow.UpdateIslandClip), dan memudar bersama lapisan badannya. Hanya tampil pada bentuk Notch.
+            -->
+            <Canvas x:Name="NotchLayers" IsHitTestVisible="False" Visibility="Collapsed">
+                <Path x:Name="NotchGlowShape" Fill="{Binding MediaGlowBrush}" IsHitTestVisible="False"
+                      Canvas.Left="0" Canvas.Top="0">
+                    <Path.Style>
+                        <Style TargetType="Path">
+                            <Setter Property="Opacity" Value="0" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ShowMusicGlow}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.35" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Path.Style>
+                </Path>
+                <Path x:Name="NotchGlassShape" IsHitTestVisible="False" Canvas.Left="0" Canvas.Top="0" Opacity="0">
+                    <Path.Fill>
+                        <ImageBrush ImageSource="{Binding GlassBackdropEars}" Stretch="Fill" />
+                    </Path.Fill>
+                </Path>
+            </Canvas>
             <Border x:Name="Island"
                     Margin="0,6,0,0"
                     CornerRadius="17"
@@ -474,34 +514,15 @@
                         <!--
                             Latar gaya Glass: sampul lagu yang diperbesar dan di-blur (gambar kecil yang dibuat sekali per lagu,
                             lihat Helpers/CoverBlur.cs), ditutup lapisan gelap 40 persen agar teks terbaca. Memenuhi seluruh island,
-                            termasuk di belakang header. Tanpa Effect atau OpacityMask. Muncul dan memudar mengikuti tab Music.
+                            termasuk di belakang header. Tanpa Effect atau OpacityMask.
+                            Margin negatif (kiri, kanan, bawah): isi tab dikunci pada ukuran akhir, sedangkan gerak membuka island
+                            sempat MELEWATI ukuran akhir (kurva berpantulan). Tanpa perluasan ini bagian yang melewati terlihat hitam.
+                            Muncul dan memudar dianimasikan dari kode (IslandWindow.AnimateGlassBackdrop), bukan dari Style.
                         -->
-                        <Grid Grid.RowSpan="2" IsHitTestVisible="False" Opacity="0">
+                        <Grid x:Name="GlassBackdropLayer" Grid.RowSpan="2" Margin="-48,0,-48,-48" IsHitTestVisible="False" Opacity="0">
                             <Grid.CacheMode>
                                 <BitmapCache RenderAtScale="1" />
                             </Grid.CacheMode>
-                            <Grid.Style>
-                                <Style TargetType="Grid">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding ShowGlassBackdrop}" Value="True">
-                                            <DataTrigger.EnterActions>
-                                                <BeginStoryboard>
-                                                    <Storyboard>
-                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.28" />
-                                                    </Storyboard>
-                                                </BeginStoryboard>
-                                            </DataTrigger.EnterActions>
-                                            <DataTrigger.ExitActions>
-                                                <BeginStoryboard>
-                                                    <Storyboard>
-                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.14" />
-                                                    </Storyboard>
-                                                </BeginStoryboard>
-                                            </DataTrigger.ExitActions>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Grid.Style>
                             <Image Source="{Binding GlassBackdrop}" Stretch="Fill"
                                    RenderOptions.BitmapScalingMode="HighQuality" />
                             <Border Background="#66000000" />

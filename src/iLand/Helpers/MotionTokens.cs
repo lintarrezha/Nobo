@@ -12,9 +12,9 @@ namespace iLand.Helpers;
 /// ├──────────────────────────────────┼────────┼───────────────────────────────────────────────┤
 /// │ Membuka island (OpenMs)          │ 550 ms │ CubicBezier(0.34, 1.45, 0.64, 1)  ada pantulan │
 /// │ Menutup island (CloseMs)         │ 320 ms │ CubicEase EaseOut                 tanpa pantulan│
-/// │ Ukuran saat ganti tab (ResizeMs) │ 420 ms │ CubicBezier(0.22, 1, 0.36, 1)     tanpa pantulan│
+/// │ Ukuran saat ganti tab (ResizeMs) │ 420 ms │ CubicBezier(0.3, 0.7, 0.2, 1)      tanpa pantulan│
 /// │ Konten lama keluar (ContentOut)  │ 140 ms │ CubicBezier(0.4, 0, 1, 1)                      │
-/// │ Konten baru masuk (ContentIn)    │ 280 ms │ CubicBezier(0.22, 1, 0.36, 1), jeda 70 ms      │
+/// │ Konten baru masuk (ContentIn)    │ 280 ms │ CubicBezier(0.22, 1, 0.36, 1), jeda 120 ms     │
 /// │ Indikator tab meluncur           │ 320 ms │ CubicBezier(0.34, 1.3, 0.64, 1)   pantulan kecil│
 /// │ Tombol turun (PressDown)         │  90 ms │ CubicEase EaseOut                              │
 /// │ Tombol kembali (PressUp)         │ 220 ms │ CubicBezier(0.34, 1.56, 0.64, 1)  pantulan kecil│
@@ -46,7 +46,7 @@ public static class MotionTokens
     public const double ResizeMs = 420;
     public const double ContentOutMs = 140;
     public const double ContentInMs = 280;
-    public const double ContentInDelayMs = 70;
+    public const double ContentInDelayMs = 120; // hampir sama dengan ContentOutMs: panel lama sudah nyaris hilang saat panel baru mulai muncul
     public const double IndicatorMs = 320;
     public const double PressDownMs = 90;
     public const double PressUpMs = 220;
@@ -69,6 +69,17 @@ public static class MotionTokens
     /// <summary>Chip "perangkat Bluetooth tersambung" tampil selama ini.</summary>
     public const int OverlayDeviceMs = 3000;
 
+    // ---- Latar blur gaya Glass (badan island dan telinga Notch) ----
+
+    /// <summary>
+    /// Latar Glass muncul secepat ini saat island terbuka. Harus singkat: selama latar belum terlihat, badan island yang hitam
+    /// tampak seperti kotak hitam kosong yang baru terisi (latar Glass terang, jadi kontrasnya mencolok).
+    /// </summary>
+    public const double GlassBackdropInMs = 120;
+
+    /// <summary>Latar Glass memudar secepat ini saat pindah ke tab lain (island tetap terbuka). Saat island MENUTUP, durasinya CloseMs.</summary>
+    public const double GlassBackdropSwapOutMs = 140;
+
     /// <summary>Panel charging (cincin baterai besar) tampil selama ini, lalu island kembali ke pill idle.</summary>
     public const int OverlayChargingMs = 3000;
 
@@ -84,7 +95,7 @@ public static class MotionTokens
     // ---- Jendela Settings ----
 
     /// <summary>Toggle di Settings: bulatan bergeser dan warna jalur berubah. Dipakai langsung dari XAML (x:Static).</summary>
-    public const double SettingsToggleMs = 160;
+    public const double SettingsToggleMs = 240;
 
     public static Duration SettingsToggleDuration => new(TimeSpan.FromMilliseconds(SettingsToggleMs));
 
@@ -199,7 +210,11 @@ public static class MotionTokens
     // ---- Kurva (dibekukan supaya aman dipakai berulang oleh banyak animasi) ----
     public static readonly IEasingFunction OpenEase = Frozen(new CubicBezierEase(0.34, 1.45, 0.64, 1));
     public static readonly IEasingFunction CloseEase = Frozen(new CubicEase { EasingMode = EasingMode.EaseOut });
-    public static readonly IEasingFunction ResizeEase = Frozen(new CubicBezierEase(0.22, 1, 0.36, 1));
+    // Lebih landai di awal daripada (0.22, 1, 0.36, 1): kurva lama menyelesaikan sekitar 80 persen perubahan ukuran dalam tiga frame pertama,
+    // terasa seperti lompatan. Kurva ini mulai lebih lembut tetapi tetap melambat di akhir, tanpa pantulan.
+    public static readonly IEasingFunction ResizeEase = Frozen(new CubicBezierEase(0.3, 0.7, 0.2, 1));
+    // Toggle Settings: mulai cepat lalu mengendap perlahan (tanpa pantulan). Durasi 240 ms agar tidak terasa kaku.
+    public static readonly IEasingFunction SettingsToggleEase = Frozen(new CubicBezierEase(0.32, 0.72, 0, 1));
     public static readonly IEasingFunction PillWidthEase = Frozen(new CubicBezierEase(0.45, 0, 0.25, 1));
     public static readonly IEasingFunction ContentOutEase = Frozen(new CubicBezierEase(0.4, 0, 1, 1));
     public static readonly IEasingFunction ContentInEase = Frozen(new CubicBezierEase(0.22, 1, 0.36, 1));

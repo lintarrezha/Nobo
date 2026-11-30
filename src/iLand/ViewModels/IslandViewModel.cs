@@ -83,6 +83,7 @@ public partial class IslandViewModel : ObservableObject, IDisposable
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowMusicGlow))]
+    [NotifyPropertyChangedFor(nameof(ShowGlassBackdrop))]
     private bool _isExpanded;
 
     /// <summary>
@@ -745,11 +746,18 @@ public partial class IslandViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private ImageSource? _glassBackdrop;
 
+    /// <summary>Salinan GlassBackdrop yang sudah digelapkan, untuk mewarnai telinga bentuk Notch (di luar badan island).</summary>
+    [ObservableProperty]
+    private ImageSource? _glassBackdropEars;
+
     // Sampul yang dipakai untuk membuat GlassBackdrop terakhir, agar tidak dibuat ulang untuk sampul yang sama.
     private ImageSource? _glassBackdropSource;
 
-    /// <summary>Latar blur terlihat: island terbuka di tab Music dengan gaya Glass dan ada media.</summary>
-    public bool ShowGlassBackdrop => SelectedTab == IslandTab.Music && ShowGlassMusicLayout;
+    /// <summary>
+    /// Latar blur terlihat: island TERBUKA di tab Music dengan gaya Glass dan ada media. Harus menyertakan IsExpanded: tab terpilih
+    /// tetap Music saat island menciut menjadi pill, dan telinga Notch (di luar badan) tidak boleh berwarna saat badan pill hitam.
+    /// </summary>
+    public bool ShowGlassBackdrop => IsExpanded && SelectedTab == IslandTab.Music && ShowGlassMusicLayout;
 
     /// <summary>Membuat latar Glass dari sampul bila perlu (hanya gaya Glass dengan media). Di luar itu gambar dilepas.</summary>
     private void UpdateGlassBackdrop()
@@ -758,6 +766,7 @@ public partial class IslandViewModel : ObservableObject, IDisposable
         {
             _glassBackdropSource = null;
             GlassBackdrop = null;
+            GlassBackdropEars = null;
             return;
         }
 
@@ -768,6 +777,7 @@ public partial class IslandViewModel : ObservableObject, IDisposable
 
         _glassBackdropSource = MediaArtwork;
         GlassBackdrop = CoverBlur.Create(MediaArtwork);
+        GlassBackdropEars = CoverBlur.WithScrim(GlassBackdrop as System.Windows.Media.Imaging.BitmapSource);
     }
 
     private void NotifyMusicStyleProperties()

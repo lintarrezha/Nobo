@@ -1,0 +1,81 @@
+<UserControl x:Class="iLand.Views.SettingsPages.IslandDisplayPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sc="clr-namespace:iLand.Views.SettingsControls"
+             xmlns:components="clr-namespace:iLand.Views.Components"
+             DataContext="{Binding Island}">
+
+    <!--
+        Sub-halaman Island: layar, bentuk, skala, dan tampilan (dengan pratinjau langsung), serta tips pemakaian.
+        DataContext halaman ini adalah IslandSettingsViewModel (diambil dari pembungkus lewat properti Island), sama untuk ketiga sub-halaman Island.
+        Gaya bernama (Style) memakai DynamicResource karena kamus SettingsTheme.xaml dimuat di SettingsWindow,
+        sedangkan halaman ini dibuat sebelum dipasang ke jendela (StaticResource tidak menemukannya).
+    -->
+
+    <sc:SettingsPageLayout Title="Display &amp; Shape" Subtitle="Where the island appears and how it looks.">
+        <StackPanel>
+                <TextBlock Text="Display" Style="{DynamicResource SettingsSectionTitle}" />
+                <Border Style="{DynamicResource SettingsCard}">
+                    <StackPanel>
+                    <sc:SettingsRow Title="Display on" Description="Which monitor shows the island.">
+                        <ComboBox Width="240" Style="{DynamicResource SettingsDropdownStyle}"
+                                  ItemsSource="{Binding MonitorOptions}"
+                                  SelectedValuePath="DeviceName"
+                                  SelectedValue="{Binding SelectedMonitorDevice}">
+                            <!-- ItemTemplate eksplisit: gaya dropdown memakai template kustom, dan DisplayMemberPath tidak
+                                 terbawa ke kotak pilihan sehingga yang tampil adalah teks bawaan record MonitorInfo. -->
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </sc:SettingsRow>
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="Appearance" Style="{DynamicResource SettingsSectionTitle}" />
+                <Border Style="{DynamicResource SettingsCard}">
+                    <StackPanel>
+                    <!-- Pratinjau langsung: bentuk dan skala yang dipilih (island sungguhan di layar ikut berubah juga) -->
+                    <sc:IslandPreview Height="96" Margin="16,16,16,12"
+                                      Shape="{Binding PreviewShape}"
+                                      Scale="{Binding Scale}" />
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="Shape"
+                                    Description="Dynamic floats just below the top edge. Notch sits flush against it.">
+                        <components:SegmentedControl Width="200" Height="32" AllowKeyboard="True" Items="Dynamic|Notch"
+                                                     SelectedIndex="{Binding ShapeIndex, Mode=TwoWay}" />
+                    </sc:SettingsRow>
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="Scale" Description="Each shape remembers its own size." IsStacked="True">
+                        <sc:SettingsSlider Minimum="0.8" Maximum="1.15" TickFrequency="0.05" ValueFormat="{}{0:0}%" DisplayScale="100"
+                                           Value="{Binding Scale}" />
+                    </sc:SettingsRow>
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="When idle"
+                                    Description="Hide keeps the island out of sight until you move the pointer to the top edge of the screen. It still shows up for music, timers, notifications and recording.">
+                        <components:SegmentedControl Width="220" Height="32" AllowKeyboard="True" Items="Always visible|Hide"
+                                                     SelectedIndex="{Binding HideWhenIdleIndex, Mode=TwoWay}" />
+                    </sc:SettingsRow>
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="Opacity" IsStacked="True">
+                        <sc:SettingsSlider Minimum="0.6" Maximum="1" TickFrequency="0.05" ValueFormat="{}{0:0}%" DisplayScale="100"
+                                           Value="{Binding Opacity}" />
+                    </sc:SettingsRow>
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="How to use" Style="{DynamicResource SettingsSectionTitle}" />
+                <Border Style="{DynamicResource SettingsCard}">
+                    <StackPanel>
+                    <sc:SettingsRow Title="Open" Description="Rest the pointer on the island to open it." />
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="Switch tabs" Description="Scroll with the mouse wheel over the tab bar." />
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="Keep files" Description="Drag files onto the island to park them in the Shelf." />
+                    <Border Style="{DynamicResource SettingsDivider}" />
+                    <sc:SettingsRow Title="Settings and hiding" Description="Right-click the tray icon to open settings or hide the island." />
+                    </StackPanel>
+                </Border>
+        </StackPanel>
+    </sc:SettingsPageLayout>
+</UserControl>

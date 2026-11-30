@@ -16,6 +16,16 @@
     <SolidColorBrush x:Key="CardBrush" Color="#1C1C1E" />
     <SolidColorBrush x:Key="HoverBrush" Color="#2C2C2E" />
     <SolidColorBrush x:Key="TabBarBrush" Color="#161618" />   <!-- latar pill tab bar di header (dipakai SegmentedControl) -->
+    <!-- SegmentedControl (island dan Settings): nilai bawaan di bawah = tampilan island yang sudah ada.
+         SettingsTheme.xaml menimpa kunci yang sama dengan nilai terang, hanya di jendela Settings. -->
+    <SolidColorBrush x:Key="SegmentTrackBrush" Color="#161618" />
+    <SolidColorBrush x:Key="SegmentIndicatorBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SegmentTextBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SegmentActiveTextBrush" Color="#000000" />
+    <CornerRadius x:Key="SegmentTrackRadius">15</CornerRadius>
+    <CornerRadius x:Key="SegmentIndicatorRadius">12</CornerRadius>
+    <CornerRadius x:Key="SegmentFocusRadius">17</CornerRadius>
+    <Thickness x:Key="SegmentPadding">3</Thickness>
 
     <!-- Pill tab bar di island: kaca tipis. Isinya putih transparan (tanpa blur, murah), sehingga cahaya aksen sampul
          di belakangnya ikut terlihat saat musik main. Tanpa aksen tampilannya hampir sama dengan TabBarBrush. -->

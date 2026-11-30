@@ -4,7 +4,8 @@ namespace iLand.Models;
 /// Halaman (kategori) di menu samping jendela Settings.
 /// Menambah halaman baru = tambah nilai di sini, satu SettingsNavItem di SettingsViewModel, satu ViewModel halaman
 /// (didaftarkan di App.xaml.cs), dan satu DataTemplate di SettingsWindow.xaml.
-/// MeetingAlerts disiapkan untuk Prompt 7 dan belum ada di menu.
+/// Island dipecah menjadi tiga sub-halaman: Island (Display and Shape), IslandTabs, dan IslandBehavior.
+/// Nilai Island dipertahankan untuk "halaman pertama grup Island".
 /// </summary>
 public enum SettingsPage
 {
@@ -13,5 +14,7 @@ public enum SettingsPage
     MeetingAlerts,
     Capture,
     General,
-    About
+    About,
+    IslandTabs,
+    IslandBehavior
 }

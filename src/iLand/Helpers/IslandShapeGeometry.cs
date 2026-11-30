@@ -47,6 +47,39 @@ public static class IslandShapeGeometry
     /// Telinga adalah lengkung ke luar (cekung) sebesar earRadius, tingginya earRadius dari tepi atas, yang membuat tepi atas
     /// island menyatu dengan tepi layar. Koordinat badan 0..width dan 0..height; telinga meluas ke x = -earRadius dan x = width + earRadius.
     /// </summary>
+    /// <summary>
+    /// HANYA kedua telinga Notch (tanpa badan), dalam koordinat yang sama dengan NotchWithEars. Dipakai sebagai Clip lapisan
+    /// berwarna di atas telinga (cahaya sampul dan latar blur Glass), supaya badan island tidak tergambar dua kali.
+    /// </summary>
+    public static Geometry NotchEarsOnly(double width, double height, double bottomRadius, double earRadius)
+    {
+        width = Math.Max(width, 0);
+        height = Math.Max(height, 0);
+        double b = Math.Clamp(bottomRadius, 0, Math.Min(width, height) / 2);
+        double r = Math.Clamp(earRadius, 0, Math.Max(height - b, 0));
+
+        var geometry = new StreamGeometry();
+        using (StreamGeometryContext ctx = geometry.Open())
+        {
+            if (r > 0.01)
+            {
+                // Telinga kiri: dari ujung atas ke sisi badan, lalu lengkung cekung kembali ke ujung atas.
+                ctx.BeginFigure(new Point(-r, 0), true, true);
+                ctx.LineTo(new Point(0, 0), true, false);
+                ctx.LineTo(new Point(0, r), true, false);
+                ctx.ArcTo(new Point(-r, 0), new Size(r, r), 0, false, SweepDirection.Counterclockwise, true, false);
+
+                // Telinga kanan.
+                ctx.BeginFigure(new Point(width, 0), true, true);
+                ctx.LineTo(new Point(width + r, 0), true, false);
+                ctx.ArcTo(new Point(width, r), new Size(r, r), 0, false, SweepDirection.Counterclockwise, true, false);
+            }
+        }
+
+        geometry.Freeze();
+        return geometry;
+    }
+
     public static Geometry NotchWithEars(double width, double height, double bottomRadius, double earRadius)
     {
         width = Math.Max(width, 0);

@@ -17,10 +17,32 @@
     -->
 
     <!-- ===== Warna ===== -->
-    <SolidColorBrush x:Key="SettingsWindowBrush" Color="#0F0F10" />
-    <SolidColorBrush x:Key="SettingsDividerBrush" Color="#1AFFFFFF" />
-    <Color x:Key="SettingsToggleOffColor">#39393D</Color>
-    <Color x:Key="SettingsToggleOnColor">#30D158</Color>
+    <SolidColorBrush x:Key="SettingsWindowBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SettingsSidebarBrush" Color="#F5F5F7" />
+    <SolidColorBrush x:Key="SettingsDividerBrush" Color="#12000000" />
+    <Color x:Key="SettingsToggleOffColor">#D1D1D6</Color>
+    <Color x:Key="SettingsToggleOnColor">#0A84FF</Color>
+
+    <!-- Gaya terang (Apple): kunci di bawah SENGAJA bernama sama dengan brush global di Theme.xaml.
+         Karena kamus ini hanya dimuat di Window.Resources milik SettingsWindow, nilainya hanya berlaku di jendela Settings.
+         Island dan jendela lain tetap memakai brush global hitam. Halaman Settings tidak perlu diubah. -->
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#1D1D1F" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#6E6E73" />
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#8E8E93" />
+    <SolidColorBrush x:Key="CardBrush" Color="#F5F5F7" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#E8E8ED" />
+    <SolidColorBrush x:Key="FillSubtleBrush" Color="#0A000000" />
+    <SolidColorBrush x:Key="FillStrongBrush" Color="#12000000" />
+
+    <!-- SegmentedControl terang: jalur abu, indikator putih, teks hitam (60% saat tidak dipilih memberi abu yang cukup kontras) -->
+    <SolidColorBrush x:Key="SegmentTrackBrush" Color="#E8E8ED" />
+    <SolidColorBrush x:Key="SegmentIndicatorBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SegmentTextBrush" Color="#000000" />
+    <SolidColorBrush x:Key="SegmentActiveTextBrush" Color="#1D1D1F" />
+    <CornerRadius x:Key="SegmentTrackRadius">9</CornerRadius>
+    <CornerRadius x:Key="SegmentIndicatorRadius">7</CornerRadius>
+    <CornerRadius x:Key="SegmentFocusRadius">11</CornerRadius>
+    <Thickness x:Key="SegmentPadding">2</Thickness>
 
     <!-- ===== Cincin fokus keyboard (hanya muncul saat Tab atau panah, bukan saat klik mouse) ===== -->
     <Style x:Key="SettingsFocusVisualStyle">
@@ -42,6 +64,18 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border Margin="-3" CornerRadius="100" BorderThickness="2"
+                            BorderBrush="{DynamicResource AccentBrush}" SnapsToDevicePixels="True" IsHitTestVisible="False" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Fokus untuk tombol sudut 8 (bukan pil) -->
+    <Style x:Key="SettingsButtonFocusVisualStyle">
+        <Setter Property="Control.Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Margin="-3" CornerRadius="11" BorderThickness="2"
                             BorderBrush="{DynamicResource AccentBrush}" SnapsToDevicePixels="True" IsHitTestVisible="False" />
                 </ControlTemplate>
             </Setter.Value>
@@ -157,49 +191,30 @@
 
     <!--
         ===== Toggle switch ala iOS (dipakai pada CheckBox) =====
-        Perpindahan antar keadaan memakai VisualStateManager: keadaan awal saat jendela dibuka dipasang langsung
-        (tanpa gerak), dan hanya perubahan oleh pengguna yang dianimasikan selama MotionTokens.SettingsToggleMs.
-        Fokus keyboard terlihat lewat FocusVisualStyle. Tidak ada bayangan.
+        Gerak bulatan dan warna jalur dikendalikan Helpers/SettingsToggleMotion.cs: hanya bergerak untuk klik atau keyboard pengguna,
+        nilai awal (misalnya saat pindah halaman) dipasang langsung tanpa gerak. Durasi dan kurva dari MotionTokens.
+        Fokus keyboard terlihat lewat FocusVisualStyle.
     -->
     <Style x:Key="SettingsToggleStyle" TargetType="CheckBox">
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="helpers:SettingsToggleMotion.Enabled" Value="True" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource SettingsPillFocusVisualStyle}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
                     <Grid Width="44" Height="26" Background="Transparent" SnapsToDevicePixels="True">
-                        <VisualStateManager.VisualStateGroups>
-                            <VisualStateGroup x:Name="CheckStates">
-                                <VisualStateGroup.Transitions>
-                                    <VisualTransition GeneratedDuration="{x:Static helpers:MotionTokens.SettingsToggleDuration}"
-                                                      GeneratedEasingFunction="{x:Static helpers:MotionTokens.ResizeEase}" />
-                                </VisualStateGroup.Transitions>
-                                <VisualState x:Name="Unchecked">
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="ThumbShift" Storyboard.TargetProperty="X"
-                                                         To="0" Duration="0" />
-                                        <ColorAnimation Storyboard.TargetName="Track"
-                                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="{StaticResource SettingsToggleOffColor}" Duration="0" />
-                                    </Storyboard>
-                                </VisualState>
-                                <VisualState x:Name="Checked">
-                                    <Storyboard>
-                                        <DoubleAnimation Storyboard.TargetName="ThumbShift" Storyboard.TargetProperty="X"
-                                                         To="18" Duration="0" />
-                                        <ColorAnimation Storyboard.TargetName="Track"
-                                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="{StaticResource SettingsToggleOnColor}" Duration="0" />
-                                    </Storyboard>
-                                </VisualState>
-                                <VisualState x:Name="Indeterminate" />
-                            </VisualStateGroup>
-                        </VisualStateManager.VisualStateGroups>
 
-                        <Border x:Name="Track" CornerRadius="13" Background="#39393D" />
+                        <Border x:Name="Track" CornerRadius="13">
+                            <Border.Background>
+                                <SolidColorBrush x:Name="TrackBrush" Color="{StaticResource SettingsToggleOffColor}" />
+                            </Border.Background>
+                        </Border>
                         <Border x:Name="Thumb" Width="22" Height="22" CornerRadius="11" Background="White"
                                 HorizontalAlignment="Left" Margin="2,0,0,0">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="4" ShadowDepth="1" Direction="270" Opacity="0.28" Color="#000000" />
+                            </Border.Effect>
                             <Border.RenderTransform>
                                 <TranslateTransform x:Name="ThumbShift" X="0" />
                             </Border.RenderTransform>
@@ -217,26 +232,26 @@
 
     <!-- ===== Tombol: sekunder (pil abu-abu) dan utama (aksen) ===== -->
     <Style x:Key="SettingsSecondaryButtonStyle" TargetType="Button">
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="12.5" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="VerticalAlignment" Value="Center" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource SettingsPillFocusVisualStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource SettingsButtonFocusVisualStyle}" />
         <Setter Property="helpers:PressFeedback.IsEnabled" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bg" MinHeight="32" CornerRadius="16" Padding="16,0"
+                    <Border x:Name="Bg" MinHeight="30" CornerRadius="8" Padding="14,0"
                             Background="{DynamicResource HoverBrush}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="#3A3A3C" />
+                            <Setter TargetName="Bg" Property="Background" Value="#DCDCE1" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="#48484A" />
+                            <Setter TargetName="Bg" Property="Background" Value="#D1D1D6" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.4" />
@@ -252,7 +267,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bg" MinHeight="32" CornerRadius="16" Padding="16,0"
+                    <Border x:Name="Bg" MinHeight="30" CornerRadius="8" Padding="14,0"
                             Background="{DynamicResource AccentBrush}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
@@ -310,11 +325,15 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
-                    <Border x:Name="Knob" Width="18" Height="18" CornerRadius="9" Background="White"
-                            BorderBrush="Transparent" BorderThickness="2" />
+                    <Border x:Name="Knob" Width="20" Height="20" CornerRadius="10" Background="White"
+                            BorderBrush="Transparent" BorderThickness="2">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="5" ShadowDepth="1" Direction="270" Opacity="0.3" Color="#000000" />
+                        </Border.Effect>
+                    </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Knob" Property="Background" Value="#E6E6EA" />
+                            <Setter TargetName="Knob" Property="Background" Value="#F2F2F7" />
                         </Trigger>
                         <DataTrigger Binding="{Binding IsKeyboardFocused, RelativeSource={RelativeSource AncestorType=Slider}}" Value="True">
                             <Setter TargetName="Knob" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
@@ -333,7 +352,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Slider">
                     <Grid Height="24" Background="Transparent" SnapsToDevicePixels="True">
-                        <Border Height="4" CornerRadius="2" Background="#3A3A3E" VerticalAlignment="Center" />
+                        <Border Height="4" CornerRadius="2" Background="#D1D1D6" VerticalAlignment="Center" />
                         <Track x:Name="PART_Track">
                             <Track.DecreaseRepeatButton>
                                 <RepeatButton Command="Slider.DecreaseLarge" Style="{StaticResource SettingsSliderFillButton}" />
@@ -401,7 +420,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsHighlighted" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="#2F2F33" />
+                            <Setter TargetName="Bd" Property="Background" Value="#E8E8ED" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
@@ -428,7 +447,7 @@
                                       IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
                             <ToggleButton.Template>
                                 <ControlTemplate TargetType="ToggleButton">
-                                    <Border x:Name="Bg" CornerRadius="10" Background="{DynamicResource HoverBrush}">
+                                    <Border x:Name="Bg" CornerRadius="8" Background="{DynamicResource HoverBrush}">
                                         <Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"
                                               Data="M 0 0 L 4 4 L 8 0"
                                               Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.6"
@@ -436,7 +455,7 @@
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter TargetName="Bg" Property="Background" Value="#3A3A3C" />
+                                            <Setter TargetName="Bg" Property="Background" Value="#DCDCE1" />
                                         </Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
@@ -458,7 +477,7 @@
                             <Border MinWidth="{Binding ActualWidth, ElementName=Root}"
                                     MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                     CornerRadius="10" Padding="4"
-                                    Background="#222225" BorderBrush="{DynamicResource SettingsDividerBrush}"
+                                    Background="#FFFFFF" BorderBrush="{DynamicResource SettingsDividerBrush}"
                                     BorderThickness="1">
                                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                                     <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
@@ -534,10 +553,10 @@
                                 <Thumb>
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="Thumb">
-                                            <Border x:Name="Bar" Margin="2,0" CornerRadius="3" Background="#48484C" />
+                                            <Border x:Name="Bar" Margin="2,0" CornerRadius="3" Background="#C7C7CC" />
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="Bar" Property="Background" Value="#6A6A70" />
+                                                    <Setter TargetName="Bar" Property="Background" Value="#A1A1A6" />
                                                 </Trigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -590,7 +609,7 @@
                 <ControlTemplate TargetType="{x:Type sc:SettingsPageLayout}">
                     <ScrollViewer Style="{StaticResource SettingsPageScrollViewerStyle}"
                                   VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                        <Grid MaxWidth="640" Margin="32,30,32,32" HorizontalAlignment="Stretch">
+                        <Grid MaxWidth="700" Margin="44,26,44,32" HorizontalAlignment="Stretch">
                             <StackPanel>
                                 <TextBlock Text="{TemplateBinding Title}" Style="{StaticResource SettingsPageTitle}" />
                                 <TextBlock x:Name="SubtitleText" Text="{TemplateBinding Subtitle}"
@@ -625,24 +644,24 @@
         </Setter>
     </Style>
 
-    <!-- Item aktif: teks dan ikon hitam di atas pil putih (pil putihnya indikator yang meluncur di belakang daftar). -->
+    <!-- Item menu samping: teks gelap, ikon abu (biru saat aktif). Pil putih dan bayangannya adalah indikator yang meluncur di belakang daftar. -->
     <Style x:Key="SettingsNavItemStyle" TargetType="ListBoxItem">
-        <Setter Property="Height" Value="36" />
+        <Setter Property="Height" Value="34" />
         <Setter Property="Margin" Value="0,0,0,2" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource SettingsPillFocusVisualStyle}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource SettingsButtonFocusVisualStyle}" />
         <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border x:Name="Bg" CornerRadius="18" Padding="14,0" Background="Transparent">
+                    <Border x:Name="Bg" CornerRadius="9" Padding="10,0" Background="Transparent">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Viewbox Width="18" Height="18">
                                 <Canvas Width="24" Height="24">
-                                    <Path Data="{Binding IconKey, Converter={StaticResource SettingsResourceKeyConverter}}"
-                                          Stroke="{TemplateBinding Foreground}" StrokeThickness="1.7"
+                                    <Path x:Name="Ico" Data="{Binding IconKey, Converter={StaticResource SettingsResourceKeyConverter}}"
+                                          Stroke="{DynamicResource TextSecondaryBrush}" StrokeThickness="1.7"
                                           StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                                 </Canvas>
                             </Viewbox>
@@ -651,12 +670,49 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="#0FFFFFFF" />
-                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                            <Setter TargetName="Bg" Property="Background" Value="#0A000000" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Bg" Property="Background" Value="Transparent" />
-                            <Setter Property="Foreground" Value="{DynamicResource IslandBrush}" />
+                            <Setter TargetName="Ico" Property="Stroke" Value="{DynamicResource AccentBrush}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                        <!-- Judul grup (Island): menebal dengan ikon biru bila salah satu sub-itemnya sedang dipilih -->
+                        <DataTrigger Binding="{Binding IsGroupActive}" Value="True">
+                            <Setter TargetName="Ico" Property="Stroke" Value="{DynamicResource AccentBrush}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Sub-item menu samping (di bawah judul grup): menjorok 26 px, tanpa ikon, dengan garis tipis di kiri.
+         Garis digambar di luar batas item (margin kiri negatif) sehingga pil putih indikator tidak menutupinya. -->
+    <Style x:Key="SettingsNavChildStyle" TargetType="ListBoxItem">
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Margin" Value="26,0,0,2" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource SettingsButtonFocusVisualStyle}" />
+        <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Grid>
+                        <Rectangle Width="1" HorizontalAlignment="Left" Margin="-7,0,0,-2" Fill="#1A000000" IsHitTestVisible="False" />
+                        <Border x:Name="Bg" CornerRadius="8" Padding="10,0" Background="Transparent">
+                            <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="#0A000000" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bg" Property="Background" Value="Transparent" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                     </ControlTemplate.Triggers>

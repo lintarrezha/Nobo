@@ -75,4 +75,26 @@ public static class WindowStyleHelper
         NativeMethods.DwmSetWindowAttribute(
             handle, NativeMethods.DWMWA_TEXT_COLOR, ref textColor, sizeof(int));
     }
+
+    /// <summary>
+    /// Title bar terang untuk jendela Settings bergaya terang: mode gelap dimatikan, warna caption sama dengan menu samping
+    /// (#F5F5F7), teks hampir hitam (#1D1D1F). Di Windows 10 warna caption diabaikan dan title bar tampil putih bawaan.
+    /// </summary>
+    public static void ApplyLightTitleBar(Window window)
+    {
+        IntPtr handle = new WindowInteropHelper(window).Handle;
+
+        int disabled = 0;
+        NativeMethods.DwmSetWindowAttribute(
+            handle, NativeMethods.DWMWA_USE_IMMERSIVE_DARK_MODE, ref disabled, sizeof(int));
+
+        // Urutan warna 0x00BBGGRR.
+        int captionColor = 0x00F7F5F5; // #F5F5F7
+        NativeMethods.DwmSetWindowAttribute(
+            handle, NativeMethods.DWMWA_CAPTION_COLOR, ref captionColor, sizeof(int));
+
+        int textColor = 0x001F1D1D; // #1D1D1F
+        NativeMethods.DwmSetWindowAttribute(
+            handle, NativeMethods.DWMWA_TEXT_COLOR, ref textColor, sizeof(int));
+    }
 }

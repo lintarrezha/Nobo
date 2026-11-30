@@ -2,62 +2,115 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Animation;
 using iLand.Helpers;
+using iLand.Models;
 using iLand.ViewModels;
 
 namespace iLand.Views;
 
 public partial class SettingsWindow : Window
 {
-    // Jarak antar item menu samping: tinggi item 36 + jarak 2. Harus sama dengan SettingsNavItemStyle di SettingsTheme.xaml.
-    private const double NavItemPitch = 38;
-
     public SettingsWindow(SettingsViewModel viewModel)
     {
         InitializeComponent();
         DataContext = viewModel;
 
-        // Handle window baru ada setelah SourceInitialized, jadi title bar gelap dipasang di sana.
+        // Handle window baru ada setelah SourceInitialized, jadi title bar terang dipasang di sana.
         SourceInitialized += OnSourceInitialized;
 
         // Posisi awal indikator dipasang langsung (tanpa gerak) setelah item menu selesai dibuat.
         Loaded += (_, _) => MoveNavIndicator(animate: false);
+
+        // Bila ukuran daftar berubah (misalnya skala DPI), pil dipasang ulang tanpa gerak.
+        Nav.SizeChanged += (_, _) => MoveNavIndicator(animate: false);
     }
 
     private void OnSourceInitialized(object? sender, EventArgs e)
     {
         SourceInitialized -= OnSourceInitialized;
-        WindowStyleHelper.ApplyDarkTitleBar(this);
+        WindowStyleHelper.ApplyLightTitleBar(this);
     }
 
     private void Nav_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        // Judul grup (Island) tidak pernah menjadi halaman: ViewModel langsung memindahkan pilihan ke sub-item pertama,
+        // jadi pil tidak perlu bergerak ke judul grup sesaat.
+        if (Nav.SelectedItem is SettingsNavItem { Kind: SettingsNavKind.Header })
+        {
+            return;
+        }
+
         MoveNavIndicator(animate: IsLoaded);
     }
 
-    /// <summary>Menggeser pil putih ke item terpilih. Tanpa gerak jika gerak dikurangi atau jendela belum tampil.</summary>
-    private void MoveNavIndicator(bool animate)
+    /// <summary>
+    /// Menggeser pil putih ke item terpilih. Posisi, lebar, dan tinggi dibaca dari item yang sebenarnya (bukan dihitung dari indeks),
+    /// jadi sub-item yang menjorok dan lebih pendek tetap tepat. Tanpa gerak jika gerak dikurangi atau jendela belum tampil.
+    /// </summary>
+    private void MoveNavIndicator(bool animate, bool retried = false)
     {
-        int index = Nav.SelectedIndex;
-        if (index < 0)
+        if (Nav.SelectedIndex < 0 || Nav.SelectedItem is SettingsNavItem { Kind: SettingsNavKind.Header })
         {
-            NavIndicator.Visibility = Visibility.Collapsed;
+            return;
+        }
+
+        if (Nav.ItemContainerGenerator.ContainerFromIndex(Nav.SelectedIndex) is not FrameworkElement item || item.ActualHeight <= 0)
+        {
+            // Item belum selesai di-layout: coba sekali lagi setelah layout (tanpa gerak).
+            if (!retried)
+            {
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded,
+                    new Action(() => MoveNavIndicator(animate: false, retried: true)));
+            }
+
             return;
         }
 
         NavIndicator.Visibility = Visibility.Visible;
-        double target = index * NavItemPitch;
+        Point origin = item.TransformToAncestor(NavHost).Transform(new Point(0, 0));
+        double targetX = origin.X;
+        double targetY = origin.Y;
+        double targetWidth = item.ActualWidth;
+        double targetHeight = item.ActualHeight;
+
+        double fromX = NavIndicatorShift.X;
+        double fromY = NavIndicatorShift.Y;
+        double fromWidth = double.IsNaN(NavIndicator.Width) ? targetWidth : NavIndicator.Width;
+        double fromHeight = NavIndicator.Height;
+
+        // Lepas animasi lama dulu, baru atur nilai dasar (animasi yang di-hold menimpa nilai lokal).
+        NavIndicatorShift.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, null);
+        NavIndicatorShift.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty, null);
+        NavIndicator.BeginAnimation(WidthProperty, null);
+        NavIndicator.BeginAnimation(HeightProperty, null);
+        NavIndicatorShift.X = targetX;
+        NavIndicatorShift.Y = targetY;
+        NavIndicator.Width = targetWidth;
+        NavIndicator.Height = targetHeight;
 
         if (!animate || MotionTokens.ReducedMotion)
         {
-            NavIndicatorShift.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty, null); // lepas animasi dulu, baru atur nilai
-            NavIndicatorShift.Y = target;
             return;
         }
 
+        var duration = TimeSpan.FromMilliseconds(MotionTokens.IndicatorMs);
         NavIndicatorShift.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty,
-            new DoubleAnimation(target, TimeSpan.FromMilliseconds(MotionTokens.IndicatorMs))
-            {
-                EasingFunction = MotionTokens.ResizeEase
-            });
+            new DoubleAnimation(fromY, targetY, duration) { EasingFunction = MotionTokens.ResizeEase });
+        if (Math.Abs(fromX - targetX) > 0.5)
+        {
+            NavIndicatorShift.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty,
+                new DoubleAnimation(fromX, targetX, duration) { EasingFunction = MotionTokens.ResizeEase });
+        }
+
+        if (Math.Abs(fromWidth - targetWidth) > 0.5)
+        {
+            NavIndicator.BeginAnimation(WidthProperty,
+                new DoubleAnimation(fromWidth, targetWidth, duration) { EasingFunction = MotionTokens.ResizeEase });
+        }
+
+        if (Math.Abs(fromHeight - targetHeight) > 0.5)
+        {
+            NavIndicator.BeginAnimation(HeightProperty,
+                new DoubleAnimation(fromHeight, targetHeight, duration) { EasingFunction = MotionTokens.ResizeEase });
+        }
     }
 }

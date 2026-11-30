@@ -28,6 +28,50 @@ public static class CoverBlur
     private const int BlurRadius = 3;
     private const int BlurPasses = 3;
 
+    /// <summary>
+    /// Kegelapan lapisan di atas latar blur (alpha 0x66, sekitar 40 persen hitam). HARUS sama dengan warna lapisan gelap di
+    /// IslandWindow.xaml (Border Background="#66000000"). Dipakai WithScrim agar telinga Notch berwarna sama dengan badan.
+    /// </summary>
+    public const byte ScrimAlpha = 0x66;
+
+    /// <summary>
+    /// Salinan latar blur yang sudah digelapkan sebesar lapisan gelapnya, untuk mewarnai telinga Notch (yang berada di luar
+    /// badan island dan tidak tertutup lapisan gelap itu). Mengembalikan null bila masukan null atau tidak bisa dibaca.
+    /// </summary>
+    public static BitmapSource? WithScrim(BitmapSource? backdrop)
+    {
+        if (backdrop is null)
+        {
+            return null;
+        }
+
+        try
+        {
+            int width = backdrop.PixelWidth;
+            int height = backdrop.PixelHeight;
+            int stride = width * 4;
+            byte[] pixels = new byte[stride * height];
+            backdrop.CopyPixels(pixels, stride, 0);
+
+            double keep = 1.0 - ScrimAlpha / 255.0;
+            for (int i = 0; i < pixels.Length; i += 4)
+            {
+                pixels[i] = (byte)(pixels[i] * keep);
+                pixels[i + 1] = (byte)(pixels[i + 1] * keep);
+                pixels[i + 2] = (byte)(pixels[i + 2] * keep);
+                pixels[i + 3] = 255;
+            }
+
+            var result = BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgra32, null, pixels, stride);
+            result.Freeze();
+            return result;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
     public static BitmapSource? Create(ImageSource? source)
     {
         if (source is not BitmapSource bitmap || bitmap.PixelWidth < 8 || bitmap.PixelHeight < 8)
