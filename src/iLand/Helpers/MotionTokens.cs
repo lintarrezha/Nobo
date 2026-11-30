@@ -104,6 +104,25 @@ public static class MotionTokens
 
     public static Duration SettingsPageFadeDuration => new(TimeSpan.FromMilliseconds(SettingsPageFadeMs));
 
+    /// <summary>Pindah halaman Settings (PageHost): halaman lama memudar keluar cepat.</summary>
+    public const double SettingsPageOutMs = 90;
+
+    /// <summary>Pindah halaman Settings: halaman baru memudar masuk.</summary>
+    public const double SettingsPageInMs = 200;
+
+    /// <summary>Pindah halaman Settings: jeda sebelum halaman baru mulai muncul (supaya tidak menumpuk dengan halaman lama).</summary>
+    public const double SettingsPageInDelayMs = 70;
+
+    /// <summary>Hover di Settings (item menu samping, tombol): lapisan sorot memudar masuk. Dipakai langsung dari XAML (x:Static).</summary>
+    public const double SettingsHoverMs = 120;
+
+    /// <summary>Hover di Settings: lapisan sorot memudar keluar (sedikit lebih lambat agar tidak berkedip).</summary>
+    public const double SettingsHoverOutMs = 180;
+
+    public static Duration SettingsHoverDuration => new(TimeSpan.FromMilliseconds(SettingsHoverMs));
+
+    public static Duration SettingsHoverOutDuration => new(TimeSpan.FromMilliseconds(SettingsHoverOutMs));
+
     // ---- Shelf: zona drop, tile masuk dan keluar ----
 
     /// <summary>Lapisan kecil (tombol Clear all, tombol hapus tile) memudar saat muncul atau hilang.</summary>

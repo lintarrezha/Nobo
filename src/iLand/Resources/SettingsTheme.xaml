@@ -242,16 +242,48 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bg" MinHeight="30" CornerRadius="8" Padding="14,0"
-                            Background="{DynamicResource HoverBrush}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
+                    <Grid MinHeight="30">
+                        <Border x:Name="Bg" CornerRadius="8" Background="{DynamicResource HoverBrush}" />
+                        <Border x:Name="Hover" CornerRadius="8" Background="#0F000000" Opacity="0" IsHitTestVisible="False" />
+                        <Border x:Name="Press" CornerRadius="8" Background="#14000000" Opacity="0" IsHitTestVisible="False" />
+                        <ContentPresenter Margin="14,0" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="#DCDCE1" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1"
+                                                         Duration="{x:Static helpers:MotionTokens.SettingsHoverDuration}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0"
+                                                         Duration="{x:Static helpers:MotionTokens.SettingsHoverOutDuration}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="#D1D1D6" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Press" Storyboard.TargetProperty="Opacity" To="1"
+                                                         Duration="{x:Static helpers:MotionTokens.SettingsHoverDuration}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Press" Storyboard.TargetProperty="Opacity" To="0"
+                                                         Duration="{x:Static helpers:MotionTokens.SettingsHoverOutDuration}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.4" />
@@ -267,16 +299,48 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bg" MinHeight="30" CornerRadius="8" Padding="14,0"
-                            Background="{DynamicResource AccentBrush}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
+                    <Grid MinHeight="30">
+                        <Border x:Name="Bg" CornerRadius="8" Background="{DynamicResource AccentBrush}" />
+                        <Border x:Name="Hover" CornerRadius="8" Background="#26FFFFFF" Opacity="0" IsHitTestVisible="False" />
+                        <Border x:Name="Press" CornerRadius="8" Background="#26000000" Opacity="0" IsHitTestVisible="False" />
+                        <ContentPresenter Margin="14,0" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="#3D9BFF" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1"
+                                                         Duration="{x:Static helpers:MotionTokens.SettingsHoverDuration}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0"
+                                                         Duration="{x:Static helpers:MotionTokens.SettingsHoverOutDuration}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="#0A6FDD" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Press" Storyboard.TargetProperty="Opacity" To="1"
+                                                         Duration="{x:Static helpers:MotionTokens.SettingsHoverDuration}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Press" Storyboard.TargetProperty="Opacity" To="0"
+                                                         Duration="{x:Static helpers:MotionTokens.SettingsHoverOutDuration}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.4" />
@@ -656,6 +720,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
+                    <Grid>
+                    <Border x:Name="Hover" CornerRadius="9" Background="#0A000000" Opacity="0" IsHitTestVisible="False" />
                     <Border x:Name="Bg" CornerRadius="9" Padding="10,0" Background="Transparent">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Viewbox Width="18" Height="18">
@@ -668,12 +734,28 @@
                             <TextBlock Text="{Binding Title}" Margin="10,0,0,0" VerticalAlignment="Center" />
                         </StackPanel>
                     </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="#0A000000" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1"
+                                                         Duration="{x:Static helpers:MotionTokens.SettingsHoverDuration}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0"
+                                                         Duration="{x:Static helpers:MotionTokens.SettingsHoverOutDuration}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="Transparent" />
+                            <Setter TargetName="Hover" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="Ico" Property="Stroke" Value="{DynamicResource AccentBrush}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
@@ -703,16 +785,32 @@
                 <ControlTemplate TargetType="ListBoxItem">
                     <Grid>
                         <Rectangle Width="1" HorizontalAlignment="Left" Margin="-7,0,0,-2" Fill="#1A000000" IsHitTestVisible="False" />
+                        <Border x:Name="Hover" CornerRadius="8" Background="#0A000000" Opacity="0" IsHitTestVisible="False" />
                         <Border x:Name="Bg" CornerRadius="8" Padding="10,0" Background="Transparent">
                             <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
                         </Border>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="#0A000000" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1"
+                                                         Duration="{x:Static helpers:MotionTokens.SettingsHoverDuration}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0"
+                                                         Duration="{x:Static helpers:MotionTokens.SettingsHoverOutDuration}" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Bg" Property="Background" Value="Transparent" />
+                            <Setter TargetName="Hover" Property="Visibility" Value="Collapsed" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>
                     </ControlTemplate.Triggers>

@@ -6,13 +6,17 @@ using iLand.Helpers;
 namespace iLand.Views.SettingsControls;
 
 /// <summary>
-/// Tempat halaman Settings tampil. Saat Page berganti, halaman lama memudar keluar sambil halaman baru memudar masuk
-/// selama MotionTokens.SettingsPageFadeMs (tanpa geser). Tampilan halaman dipilih lewat DataTemplate di jendela
-/// (tipe ViewModel halaman menentukan tampilannya).
+/// Tempat halaman Settings tampil. Saat Page berganti: halaman lama memudar keluar dengan cepat, lalu halaman baru memudar masuk
+/// sedikit tertunda (tanpa geser). Waktu dan kurva dari MotionTokens (SettingsPageOutMs, SettingsPageInMs, SettingsPageInDelayMs).
+/// Dengan urutan ini kedua halaman tidak pernah sama-sama setengah transparan di atas satu sama lain, jadi teks tidak "berhantu".
+/// Tampilan halaman dipilih lewat DataTemplate di jendela (tipe ViewModel halaman menentukan tampilannya).
 ///
-/// Dua lapis ContentPresenter bergantian. Hanya halaman yang tampil (dan halaman lama selama 150 ms) yang ada di memori:
+/// Dua lapis ContentPresenter bergantian. Hanya halaman yang tampil (dan halaman lama selama memudar) yang ada di memori:
 /// tampilan halaman dibuat saat dibuka dan dilepas setelah ditinggalkan. Tanpa gerak jika gerak dikurangi.
-/// Aturan animasi: nilai akhir dipasang sebagai nilai lokal, animasi memakai FillBehavior.Stop dengan nilai awal eksplisit.
+/// Aturan animasi: animasi keluar memakai FillBehavior.Stop dengan nilai awal eksplisit (nilai akhir 0 dipasang sebagai nilai lokal);
+/// animasi masuk punya jeda, jadi nilai lokal awalnya 0 dan setelah selesai animasinya dilepas lalu nilai 1 dipasang.
+/// Bila pengguna pindah halaman lagi di tengah transisi, opasitas halaman yang sedang tampil dibaca dulu agar memudar keluar
+/// dari nilai itu (tanpa loncat).
 /// </summary>
 public sealed class PageHost : Grid
 {
@@ -47,12 +51,13 @@ public sealed class PageHost : Grid
         _front = 1 - _front;
         ContentPresenter newLayer = _layers[_front];
 
-        // Hentikan animasi yang masih berjalan (perpindahan sebelumnya yang belum selesai).
+        // Baca opasitas yang sedang terlihat SEBELUM animasi dihentikan (mungkin transisi sebelumnya belum selesai).
+        double oldFrom = oldLayer.Opacity;
+
         oldLayer.BeginAnimation(OpacityProperty, null);
         newLayer.BeginAnimation(OpacityProperty, null);
 
         newLayer.Content = page;
-        newLayer.Opacity = 1;
         newLayer.IsHitTestVisible = true;
         oldLayer.IsHitTestVisible = false;
 
@@ -60,36 +65,42 @@ public sealed class PageHost : Grid
                        && oldLayer.Content is not null && page is not null;
         if (!animate)
         {
+            newLayer.Opacity = 1;
             oldLayer.Content = null;
             return;
         }
 
-        TimeSpan duration = MotionTokens.SettingsPageFadeDuration.TimeSpan;
-
-        oldLayer.Opacity = 0; // nilai akhirnya; animasi hanya efek perjalanan 1 ke 0
-        oldLayer.BeginAnimation(OpacityProperty, MakeFade(1, 0, duration, () =>
+        // Halaman lama: memudar keluar dari opasitasnya sekarang menuju 0 (nilai lokal akhir 0, animasi hanya efek perjalanan).
+        oldLayer.Opacity = 0;
+        var fadeOut = new DoubleAnimation(oldFrom, 0, TimeSpan.FromMilliseconds(MotionTokens.SettingsPageOutMs))
+        {
+            EasingFunction = MotionTokens.ContentOutEase,
+            FillBehavior = FillBehavior.Stop
+        };
+        fadeOut.Completed += (_, _) =>
         {
             if (version == _version)
             {
-                oldLayer.Content = null; // lepas halaman lama setelah selesai memudar
+                oldLayer.Content = null; // lepas halaman lama dari memori setelah selesai memudar
             }
-        }));
-        newLayer.BeginAnimation(OpacityProperty, MakeFade(0, 1, duration, null));
-    }
-
-    private static DoubleAnimation MakeFade(double from, double to, TimeSpan duration, Action? completed)
-    {
-        var animation = new DoubleAnimation(from, to, duration)
-        {
-            EasingFunction = MotionTokens.ContentInEase,
-            FillBehavior = FillBehavior.Stop
         };
+        oldLayer.BeginAnimation(OpacityProperty, fadeOut);
 
-        if (completed is not null)
+        // Halaman baru: tersembunyi (0) selama jeda, lalu memudar masuk. Setelah selesai animasi dilepas dan nilai 1 dipasang.
+        newLayer.Opacity = 0;
+        var fadeIn = new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(MotionTokens.SettingsPageInMs))
         {
-            animation.Completed += (_, _) => completed();
-        }
-
-        return animation;
+            BeginTime = TimeSpan.FromMilliseconds(MotionTokens.SettingsPageInDelayMs),
+            EasingFunction = MotionTokens.ContentInEase
+        };
+        fadeIn.Completed += (_, _) =>
+        {
+            if (version == _version)
+            {
+                newLayer.BeginAnimation(OpacityProperty, null);
+                newLayer.Opacity = 1;
+            }
+        };
+        newLayer.BeginAnimation(OpacityProperty, fadeIn);
     }
 }
