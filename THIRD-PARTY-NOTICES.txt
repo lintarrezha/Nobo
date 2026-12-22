@@ -1,0 +1,166 @@
+﻿THIRD-PARTY NOTICES
+===================
+
+iLand includes the third-party components listed below. Each component is
+distributed under its own license. This file was generated from the NuGet
+packages used by the build (license information as declared by each package).
+
+Generated on: 2026-12-22
+
+--------------------------------------------------------------------------------
+Microsoft .NET runtime and Windows Presentation Foundation (WPF)
+--------------------------------------------------------------------------------
+The self-contained build bundles the .NET runtime and WPF libraries from Microsoft.
+License and notices: https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
+                     https://github.com/dotnet/wpf/blob/main/LICENSE.TXT
+(These two lines are fixed text, not read from a package. Verify before release.)
+
+--------------------------------------------------------------------------------
+CommunityToolkit.Mvvm/8.4.2
+--------------------------------------------------------------------------------
+Authors:    Microsoft
+Copyright:  (c) .NET Foundation and Contributors. All rights reserved.
+Project:    https://github.com/CommunityToolkit/dotnet
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+H.GeneratedIcons.System.Drawing/2.4.1
+--------------------------------------------------------------------------------
+Authors:    havendv
+Project:    https://github.com/HavenDV/H.NotifyIcon
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+H.NotifyIcon.Wpf/2.4.1
+--------------------------------------------------------------------------------
+Authors:    havendv
+Project:    https://github.com/HavenDV/H.NotifyIcon
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+H.NotifyIcon/2.4.1
+--------------------------------------------------------------------------------
+Authors:    havendv
+Project:    https://github.com/HavenDV/H.NotifyIcon
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+Microsoft.Extensions.DependencyInjection.Abstractions/10.0.14
+--------------------------------------------------------------------------------
+Authors:    Microsoft
+Copyright:  © Microsoft Corporation. All rights reserved.
+Project:    https://dot.net/
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+Microsoft.Extensions.DependencyInjection/10.0.14
+--------------------------------------------------------------------------------
+Authors:    Microsoft
+Copyright:  © Microsoft Corporation. All rights reserved.
+Project:    https://dot.net/
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+Microsoft.Extensions.Logging.Abstractions/10.0.14
+--------------------------------------------------------------------------------
+Authors:    Microsoft
+Copyright:  © Microsoft Corporation. All rights reserved.
+Project:    https://dot.net/
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+Microsoft.Extensions.Logging/10.0.14
+--------------------------------------------------------------------------------
+Authors:    Microsoft
+Copyright:  © Microsoft Corporation. All rights reserved.
+Project:    https://dot.net/
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+Microsoft.Extensions.Options/10.0.14
+--------------------------------------------------------------------------------
+Authors:    Microsoft
+Copyright:  © Microsoft Corporation. All rights reserved.
+Project:    https://dot.net/
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+Microsoft.Extensions.Primitives/10.0.14
+--------------------------------------------------------------------------------
+Authors:    Microsoft
+Copyright:  © Microsoft Corporation. All rights reserved.
+Project:    https://dot.net/
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+NAudio.Core/3.3.0
+--------------------------------------------------------------------------------
+Authors:    Mark Heath
+Copyright:  © Mark Heath 2026
+Project:    https://naudio.github.io/NAudio/
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+NAudio.Wasapi/3.3.0
+--------------------------------------------------------------------------------
+Authors:    Mark Heath
+Copyright:  © Mark Heath 2026
+Project:    https://naudio.github.io/NAudio/
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+Serilog.Extensions.Logging/10.0.0
+--------------------------------------------------------------------------------
+Authors:    Microsoft,Serilog Contributors
+Project:    https://github.com/serilog/serilog-extensions-logging
+License:    Apache-2.0  (SPDX expression)
+License URL: https://licenses.nuget.org/Apache-2.0
+
+--------------------------------------------------------------------------------
+Serilog.Sinks.File/7.0.0
+--------------------------------------------------------------------------------
+Authors:    Serilog Contributors
+Project:    https://github.com/serilog/serilog-sinks-file
+License:    Apache-2.0  (SPDX expression)
+License URL: https://licenses.nuget.org/Apache-2.0
+
+--------------------------------------------------------------------------------
+Serilog/4.2.0
+--------------------------------------------------------------------------------
+Authors:    Serilog Contributors
+Copyright:  Copyright © Serilog Contributors
+Project:    https://serilog.net/
+License:    Apache-2.0  (SPDX expression)
+License URL: https://licenses.nuget.org/Apache-2.0
+
+--------------------------------------------------------------------------------
+System.Management/10.0.11
+--------------------------------------------------------------------------------
+Authors:    Microsoft
+Copyright:  © Microsoft Corporation. All rights reserved.
+Project:    https://dot.net/
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+--------------------------------------------------------------------------------
+System.Numerics.Tensors/9.0.0
+--------------------------------------------------------------------------------
+Authors:    Microsoft
+Copyright:  © Microsoft Corporation. All rights reserved.
+Project:    https://dot.net/
+License:    MIT  (SPDX expression)
+License URL: https://licenses.nuget.org/MIT
+
+
