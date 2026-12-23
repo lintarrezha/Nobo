@@ -76,6 +76,7 @@ function Get-NuspecText($xml, [string]$name) {
 
 $sb = New-Object System.Text.StringBuilder
 $needsReview = @()
+$usedLicenses = @{}   # ekspresi SPDX yang dipakai paket (untuk teks lisensi di akhir)
 
 [void]$sb.AppendLine("THIRD-PARTY NOTICES")
 [void]$sb.AppendLine("===================")
@@ -144,6 +145,7 @@ foreach ($pkg in $packages) {
         if ($licenseType -eq "expression") {
             [void]$sb.AppendLine("License:    " + $licenseValue + "  (SPDX expression)")
             [void]$sb.AppendLine("License URL: https://licenses.nuget.org/" + $licenseValue)
+            $usedLicenses[$licenseValue] = $true
             $licenseKnown = $true
         }
         elseif ($licenseType -eq "file") {
@@ -171,6 +173,35 @@ foreach ($pkg in $packages) {
     if ($licenseText) {
         [void]$sb.AppendLine("")
         [void]$sb.AppendLine($licenseText)
+    }
+
+    # Jika paket membawa file NOTICE (diwajibkan Apache-2.0 pasal 4d), sertakan isinya
+    $noticeFile = Get-ChildItem -Path $pkgDir -File | Where-Object { $_.Name -match '^NOTICE(\.txt|\.md)?$' } | Select-Object -First 1
+    if ($null -ne $noticeFile) {
+        [void]$sb.AppendLine("")
+        [void]$sb.AppendLine("NOTICE:")
+        [void]$sb.AppendLine((Get-Content -Raw -Path $noticeFile.FullName).Trim())
+    }
+    [void]$sb.AppendLine("")
+}
+
+# --- 4b. Teks lisensi lengkap untuk tiap ekspresi SPDX yang dipakai --------------
+$licenseDir = Join-Path $PSScriptRoot "licenses"
+[void]$sb.AppendLine("================================================================================")
+[void]$sb.AppendLine("LICENSE TEXTS")
+[void]$sb.AppendLine("================================================================================")
+[void]$sb.AppendLine("")
+foreach ($expr in ($usedLicenses.Keys | Sort-Object)) {
+    $textFile = Join-Path $licenseDir ($expr + ".txt")
+    [void]$sb.AppendLine("--------------------------------------------------------------------------------")
+    [void]$sb.AppendLine($expr)
+    [void]$sb.AppendLine("--------------------------------------------------------------------------------")
+    if (Test-Path $textFile) {
+        [void]$sb.AppendLine((Get-Content -Raw -Path $textFile).TrimEnd())
+    }
+    else {
+        [void]$sb.AppendLine("PERLU DIPERIKSA MANUAL: teks lisensi belum ada di tools\licenses\" + $expr + ".txt")
+        $needsReview += ("Teks lisensi " + $expr + " belum ada di tools\licenses")
     }
     [void]$sb.AppendLine("")
 }
