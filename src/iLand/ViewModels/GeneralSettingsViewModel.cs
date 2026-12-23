@@ -42,7 +42,7 @@ public sealed partial class GeneralSettingsViewModel : SettingsPageViewModel
         _updateCheckService = updateCheckService;
 
         UpdateDescription = IsRepositoryConfigured
-            ? $"You have version {AppInfo.Version}. iLand never checks by itself: it only asks GitHub when you press the button."
+            ? $"You have version {AppInfo.Version}. Nobo never checks by itself: it only asks GitHub when you press the button."
             : UnavailableText;
 
         Load(() =>
@@ -57,7 +57,7 @@ public sealed partial class GeneralSettingsViewModel : SettingsPageViewModel
     public bool IsRepositoryConfigured => AppInfo.HasRepository;
 
     public string ReportBugDescription => IsRepositoryConfigured
-        ? "Opens a GitHub issue with your iLand and Windows versions filled in. Nothing is sent until you submit it."
+        ? "Opens a GitHub issue with your Nobo and Windows versions filled in. Nothing is sent until you submit it."
         : UnavailableText;
 
     public string LogFilesDescription =>

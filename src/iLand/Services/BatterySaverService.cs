@@ -48,8 +48,8 @@ public sealed class BatterySaverService : IBatterySaverService
         _attached = true;
         PowerManager.EnergySaverStatusChanged += OnStatusChanged;
 
-        // Rumah tangga: jika iLand dulu menaikkan ambang ke 100 tetapi Battery saver kini sudah mati
-        // (dimatikan dari Windows, atau iLand tertutup mendadak), kembalikan ambang asli pengguna.
+        // Rumah tangga: jika Nobo dulu menaikkan ambang ke 100 tetapi Battery saver kini sudah mati
+        // (dimatikan dari Windows, atau Nobo tertutup mendadak), kembalikan ambang asli pengguna.
         RestoreOriginalIfStale();
     }
 

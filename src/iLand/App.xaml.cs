@@ -21,8 +21,8 @@ namespace iLand;
 /// </summary>
 public partial class App : Application
 {
-    // Nama mutex harus unik. Mutex dipakai Windows sebagai "penanda" bahwa iLand sedang berjalan.
-    private const string MutexName = "iLand.SingleInstance.Mutex";
+    // Nama mutex harus unik. Mutex dipakai Windows sebagai "penanda" bahwa Nobo sedang berjalan.
+    private const string MutexName = "Nobo.SingleInstance.Mutex";
 
     private Mutex? _singleInstanceMutex;
     private bool _ownsMutex;
@@ -34,13 +34,13 @@ public partial class App : Application
         // Aplikasi hanya berhenti lewat Exit (tray atau tombol), bukan karena window tertutup.
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-        // 1. Cek apakah iLand sudah berjalan.
+        // 1. Cek apakah Nobo sudah berjalan.
         _singleInstanceMutex = new Mutex(initiallyOwned: true, MutexName, out bool isFirstInstance);
         _ownsMutex = isFirstInstance;
 
         if (!isFirstInstance)
         {
-            // Sudah ada iLand yang berjalan, jadi instance kedua langsung ditutup.
+            // Sudah ada Nobo yang berjalan, jadi instance kedua langsung ditutup.
             Shutdown();
             return;
         }
@@ -59,7 +59,7 @@ public partial class App : Application
 
         var logger = _serviceProvider.GetRequiredService<ILogger<App>>();
         var version = Assembly.GetExecutingAssembly().GetName().Version;
-        logger.LogInformation("iLand starting. Version {Version}", version);
+        logger.LogInformation("Nobo starting. Version {Version}", version);
 
         // 5. Minta DI membuat window beserta semua dependency-nya, lalu tampilkan.
         var window = _serviceProvider.GetRequiredService<IslandWindow>();
@@ -107,11 +107,15 @@ public partial class App : Application
         base.OnExit(e);
     }
 
-    /// <summary>Mengatur Serilog agar menulis log ke file di %APPDATA%\iLand\logs.</summary>
+    /// <summary>Mengatur Serilog agar menulis log ke file di %APPDATA%\Nobo\logs.</summary>
     private static void ConfigureSerilog()
     {
         Log.Logger = new LoggerConfiguration()
+#if DEBUG
             .MinimumLevel.Debug()
+#else
+            .MinimumLevel.Information() // Release: tanpa log Debug (lebih sedikit tulis ke disk)
+#endif
             .WriteTo.File(
                 AppPaths.LogFilePattern,
                 rollingInterval: RollingInterval.Day,   // satu file per hari
@@ -205,7 +209,7 @@ public partial class App : Application
         Log.Error(e.Exception, "Unhandled UI exception");
         MessageBox.Show(
             "Terjadi kesalahan tak terduga. Detail tersimpan di file log.\n\n" + e.Exception.Message,
-            "iLand",
+            "Nobo",
             MessageBoxButton.OK,
             MessageBoxImage.Error);
         e.Handled = true; // aplikasi tidak langsung crash

@@ -22,7 +22,7 @@
                     <ControlTemplate TargetType="Button">
                         <Grid x:Name="Chrome">
                             <ContentPresenter />
-                            <!-- Efek hover memakai Opacity (aturan animasi iLand) -->
+                            <!-- Efek hover memakai Opacity (aturan animasi Nobo) -->
                             <Border x:Name="HoverOverlay" CornerRadius="{StaticResource ControlTileRadius}" Background="#14FFFFFF"
                                     Opacity="0" IsHitTestVisible="False" />
                         </Grid>

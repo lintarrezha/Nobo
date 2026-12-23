@@ -9,7 +9,7 @@ using Microsoft.Extensions.Logging;
 namespace iLand.Services;
 
 /// <summary>
-/// Membaca dan menyimpan pengaturan ke %APPDATA%\iLand\settings.json.
+/// Membaca dan menyimpan pengaturan ke %APPDATA%\Nobo\settings.json.
 /// Penyimpanan ditunda 500 ms setelah perubahan terakhir, supaya menggeser slider
 /// tidak menulis file puluhan kali.
 /// </summary>

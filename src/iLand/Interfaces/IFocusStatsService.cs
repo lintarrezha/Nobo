@@ -2,7 +2,7 @@ namespace iLand.Interfaces;
 
 /// <summary>
 /// Menghitung berapa sesi fokus Pomodoro yang selesai hari ini.
-/// Data hanya berisi tanggal lokal dan satu angka, disimpan di %APPDATA%\iLand\timer-stats.json.
+/// Data hanya berisi tanggal lokal dan satu angka, disimpan di %APPDATA%\Nobo\timer-stats.json.
 /// Tidak dikirim ke mana pun.
 /// </summary>
 public interface IFocusStatsService

@@ -13,6 +13,32 @@
     -->
     <UserControl.Resources>
 
+        <!-- Tombol aksi kecil (Turn on). Dipindah dari Controls.xaml yang tidak lagi dimuat (hampir seluruhnya tidak terpakai). -->
+        <Style x:Key="PillButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bg" CornerRadius="8" Padding="14,6" Background="{DynamicResource HoverBrush}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#3A3A3C" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bg" Property="Background" Value="#48484A" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <!-- Kartu: tombol penuh yang menyalin teks saat diklik. Lapisan Flash berkedip aksen saat IsCopied menjadi true. -->
         <Style x:Key="ClipCardStyle" TargetType="Button">
             <Setter Property="Cursor" Value="Hand" />

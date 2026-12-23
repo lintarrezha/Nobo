@@ -240,7 +240,7 @@ public sealed class MicUsageMonitor : IMicUsageMonitor, IDisposable
             uint pid = control.GetProcessID;
             if (pid == 0 || pid == (uint)Environment.ProcessId)
             {
-                return; // sesi sistem atau sesi iLand sendiri
+                return; // sesi sistem atau sesi Nobo sendiri
             }
 
             string instanceId = SafeInstanceId(control);

@@ -530,7 +530,7 @@ public partial class IslandWindow : Window
             _viewModel.SetKeyboardActive(true);
 
             // Izinkan window menjadi aktif, lalu aktifkan. Ini diizinkan Windows karena
-            // iLand baru saja menerima klik dari pengguna.
+            // Nobo baru saja menerima klik dari pengguna.
             WindowStyleHelper.SetActivatable(this, true);
             Activate();
         }
@@ -1427,7 +1427,7 @@ public partial class IslandWindow : Window
 #if DEBUG
     // ---- Pengukur frame animasi (HANYA build Debug, tidak ada di Release) ----
     // Menghitung selisih waktu antar frame selama sebuah animasi island, lalu menulis ringkasan ke log
-    // (%APPDATA%\iLand\logs). Frame sehat pada 60 Hz = sekitar 16,7 ms. Frame di atas 25 ms terasa patah.
+    // (%APPDATA%\Nobo\logs). Frame sehat pada 60 Hz = sekitar 16,7 ms. Frame di atas 25 ms terasa patah.
     private bool _frameProbeRunning;
 
     private void StartFrameProbe(string label, TimeSpan animationDuration)

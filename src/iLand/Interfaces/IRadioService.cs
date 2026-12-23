@@ -18,7 +18,7 @@ public interface IRadioService
     /// <summary>True jika ada jaringan yang tersambung (nama boleh tidak diketahui).</summary>
     bool IsWifiConnected { get; }
 
-    /// <summary>Diangkat di UI thread setiap status berubah (dari iLand maupun dari luar).</summary>
+    /// <summary>Diangkat di UI thread setiap status berubah (dari Nobo maupun dari luar).</summary>
     event EventHandler? Changed;
 
     Task StartAsync();

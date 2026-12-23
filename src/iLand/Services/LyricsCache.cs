@@ -56,7 +56,7 @@ internal sealed record LyricsPayload(string? Synced, string? Plain, bool Instrum
 }
 
 /// <summary>
-/// Cache lirik di %APPDATA%\iLand\lyrics\, satu file JSON per lagu.
+/// Cache lirik di %APPDATA%\Nobo\lyrics\, satu file JSON per lagu.
 /// Batas: 300 file atau 20 MB. Jika terlewati, file yang paling lama tidak dipakai dihapus lebih dulu
 /// (waktu "terakhir diubah" file diperbarui setiap kali cache dipakai). Hasil "tidak ditemukan" ikut disimpan
 /// dengan masa berlaku. Folder baru dibuat saat pertama kali ada yang disimpan.

@@ -2,22 +2,22 @@ using System.IO;
 namespace iLand.Helpers;
 
 /// <summary>
-/// Satu tempat untuk semua lokasi folder/file milik iLand.
+/// Satu tempat untuk semua lokasi folder/file milik Nobo.
 /// Dengan begitu, path tidak tersebar dan tidak ditulis ulang di banyak file.
 /// </summary>
 public static class AppPaths
 {
-    public const string AppName = "iLand";
+    public const string AppName = "Nobo";
 
-    /// <summary>Contoh: C:\Users\NamaAnda\AppData\Roaming\iLand</summary>
+    /// <summary>Contoh: C:\Users\NamaAnda\AppData\Roaming\Nobo</summary>
     public static string AppDataFolder { get; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         AppName);
 
     public static string LogsFolder { get; } = Path.Combine(AppDataFolder, "logs");
 
-    /// <summary>Serilog otomatis menambahkan tanggal, hasilnya: iland-20261106.log</summary>
-    public static string LogFilePattern { get; } = Path.Combine(LogsFolder, "iland-.log");
+    /// <summary>Serilog otomatis menambahkan tanggal, hasilnya: nobo-20261106.log</summary>
+    public static string LogFilePattern { get; } = Path.Combine(LogsFolder, "nobo-.log");
     public static string SettingsFilePath { get; } = Path.Combine(AppDataFolder, "settings.json");
     public static string TodosFilePath { get; } = Path.Combine(AppDataFolder, "todos.json");
     public static string ShelfFilePath { get; } = Path.Combine(AppDataFolder, "shelf.json");

@@ -3,7 +3,7 @@
                     xmlns:helpers="clr-namespace:iLand.Helpers">
 
     <!--
-        ===== Token desain iLand =====
+        ===== Token desain Nobo =====
         Ini SATU-SATUNYA tempat nilai warna, tingkat putih, radius, dan gaya teks didefinisikan.
         File lain cukup memanggil nama token ini, jangan menulis ulang angkanya.
     -->

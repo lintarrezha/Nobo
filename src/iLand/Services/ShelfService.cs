@@ -8,8 +8,8 @@ using Microsoft.Extensions.Logging;
 namespace iLand.Services;
 
 /// <summary>
-/// Menyimpan daftar file Shelf di %APPDATA%\iLand\shelf.json.
-/// Hanya path yang disimpan. File aslinya tidak pernah disalin, dipindah, atau dihapus oleh iLand.
+/// Menyimpan daftar file Shelf di %APPDATA%\Nobo\shelf.json.
+/// Hanya path yang disimpan. File aslinya tidak pernah disalin, dipindah, atau dihapus oleh Nobo.
 /// </summary>
 public sealed class ShelfService : IShelfService
 {

@@ -9,7 +9,7 @@ namespace iLand.Helpers;
 ///
 /// Kenapa: JsonStringEnumConverter bawaan melempar JsonException untuk nama yang tidak dikenal, dan satu kesalahan saja
 /// membuat SELURUH settings.json gagal dibaca (semua pengaturan kembali ke bawaan). Itu bisa terjadi jika file diedit tangan,
-/// atau jika versi iLand yang lebih baru menulis nama bentuk baru lalu pengguna kembali ke versi lama.
+/// atau jika versi Nobo yang lebih baru menulis nama bentuk baru lalu pengguna kembali ke versi lama.
 /// Penulisan tetap berupa teks (misalnya "Notch") supaya file mudah dibaca.
 /// </summary>
 public sealed class LenientEnumConverter<T> : JsonConverter<T> where T : struct, Enum

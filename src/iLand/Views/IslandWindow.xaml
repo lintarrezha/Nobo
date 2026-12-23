@@ -5,7 +5,7 @@
         xmlns:conv="clr-namespace:iLand.Converters"
         xmlns:helpers="clr-namespace:iLand.Helpers"
         xmlns:models="clr-namespace:iLand.Models"
-        Title="iLand"
+        Title="Nobo"
         Width="840" Height="390"
         FontFamily="Segoe UI Variable Display, Segoe UI"
         WindowStyle="None"

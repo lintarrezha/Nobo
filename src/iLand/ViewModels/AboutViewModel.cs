@@ -15,7 +15,7 @@ public sealed partial class AboutViewModel : ObservableObject
 
     public string AppVersion => AppInfo.Version;
 
-    /// <summary>Lokasi folder data iLand (settings, todo, shelf, log).</summary>
+    /// <summary>Lokasi folder data Nobo (settings, todo, shelf, log).</summary>
     public string DataFolderPath => AppPaths.AppDataFolder;
 
     public IReadOnlyList<ThirdPartyNotice> ThirdPartyNotices => Helpers.ThirdPartyNotices.All;

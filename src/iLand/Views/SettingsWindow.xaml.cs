@@ -30,6 +30,12 @@ public partial class SettingsWindow : Window
         WindowStyleHelper.ApplyLightTitleBar(this);
     }
 
+    /// <summary>Tombol Support di menu samping: membuka halaman donasi (sukarela) di browser. Tombol nonaktif bila alamatnya kosong.</summary>
+    private void Support_Click(object sender, RoutedEventArgs e)
+    {
+        AppInfo.TryOpenUrl(AppInfo.DonationUrl);
+    }
+
     private void Nav_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         // Judul grup (Island) tidak pernah menjadi halaman: ViewModel langsung memindahkan pilihan ke sub-item pertama,

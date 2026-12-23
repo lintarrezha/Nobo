@@ -4,7 +4,7 @@ using iLand.Helpers;
 namespace iLand.Models;
 
 /// <summary>
-/// Semua pengaturan iLand. Objek ini disimpan sebagai settings.json.
+/// Semua pengaturan Nobo. Objek ini disimpan sebagai settings.json.
 /// Nilai di bawah adalah nilai bawaan (default) saat file belum ada.
 /// </summary>
 public class AppSettings
@@ -19,6 +19,12 @@ public class AppSettings
     // Island tidak ikut terekam di screenshot, rekaman layar, dan screen share.
     // Independen dari smart collapse (AutoMinimizeWhenWindowBelow): keduanya bebas dinyalakan atau dimatikan.
     public bool HideFromScreenshots { get; set; } = true;
+
+    /// <summary>
+    /// Folder tujuan screenshot. Kosong = bawaan (Pictures\Nobo). Jika diisi, file langsung disimpan di folder itu
+    /// (tanpa subfolder Nobo). Harus jalur lengkap; nilai lain dianggap kosong oleh Validate().
+    /// </summary>
+    public string ScreenshotFolder { get; set; } = string.Empty;
     public bool PlayNotificationSound { get; set; } = true;
 
     // ---- Perekaman layar ----
@@ -139,7 +145,7 @@ public class AppSettings
     public bool BluetoothConnectedOverlay { get; set; } = true;
 
     /// <summary>
-    /// Chip "Caps Lock On/Off" saat status Caps Lock berubah. MATI secara bawaan (opt-in). iLand hanya membaca apakah Caps Lock
+    /// Chip "Caps Lock On/Off" saat status Caps Lock berubah. MATI secara bawaan (opt-in). Nobo hanya membaca apakah Caps Lock
     /// menyala (GetKeyState satu tombol), tanpa hook keyboard dan tanpa merekam ketikan. Mati = timer pemeriksa dihentikan.
     /// </summary>
     public bool CapsLockOverlay { get; set; } = false;
@@ -150,7 +156,7 @@ public class AppSettings
     public bool ScrollVolumeEnabled { get; set; } = false;
 
     /// <summary>
-    /// Mode rapat otomatis: terdeteksi saat aplikasi lain membuka mikrofon beberapa detik. Menahan peringatan iLand, menjeda musik
+    /// Mode rapat otomatis: terdeteksi saat aplikasi lain membuka mikrofon beberapa detik. Menahan peringatan Nobo, menjeda musik
     /// (bila MeetingPauseMedia), dan menampilkan tanda atau tombol mic. Hanya status pemakaian dan nama proses yang dibaca, tidak pernah audio.
     /// MATI secara bawaan (opt-in). Mati = pemantau mikrofon dihentikan.
     /// </summary>
@@ -160,7 +166,7 @@ public class AppSettings
     [JsonConverter(typeof(LenientEnumConverter<MusicTabStyle>))]
     public MusicTabStyle MusicStyle { get; set; } = MusicTabStyle.Classic;
 
-    /// <summary>Jeda musik saat rapat mulai, dan lanjutkan setelah rapat hanya bila iLand yang menjedanya. Bawaan aktif.</summary>
+    /// <summary>Jeda musik saat rapat mulai, dan lanjutkan setelah rapat hanya bila Nobo yang menjedanya. Bawaan aktif.</summary>
     public bool MeetingPauseMedia { get; set; } = true;
 
     /// <summary>Tombol kecil di island untuk membisukan mikrofon default sistem selama rapat. Bawaan aktif. Mati = hanya tanda.</summary>
@@ -182,9 +188,9 @@ public class AppSettings
     }
 
     /// <summary>
-    /// Ambang otomatis Battery saver milik pengguna (persen), disimpan HANYA saat iLand menaikkannya ke 100 untuk
-    /// menyalakan Battery saver dari tab Control. Null = iLand tidak mengubah apa pun. Dipakai untuk mengembalikan nilai aslinya
-    /// (juga setelah iLand tertutup mendadak).
+    /// Ambang otomatis Battery saver milik pengguna (persen), disimpan HANYA saat Nobo menaikkannya ke 100 untuk
+    /// menyalakan Battery saver dari tab Control. Null = Nobo tidak mengubah apa pun. Dipakai untuk mengembalikan nilai aslinya
+    /// (juga setelah Nobo tertutup mendadak).
     /// </summary>
     public int? BatterySaverOriginalThreshold { get; set; }
 
@@ -257,6 +263,11 @@ public class AppSettings
         ExpandedCornerRadius = Math.Clamp(ExpandedCornerRadius, 16, 36);
         Opacity = Math.Clamp(Opacity, 0.6, 1.0);
         MonitorDeviceName ??= string.Empty;
+        ScreenshotFolder = (ScreenshotFolder ?? string.Empty).Trim();
+        if (ScreenshotFolder.Length > 0 && !System.IO.Path.IsPathRooted(ScreenshotFolder))
+        {
+            ScreenshotFolder = string.Empty;
+        }
         LyricsOffsetMs = Math.Clamp(LyricsOffsetMs, -2000, 2000);
         MeetingIgnoredApps = (MeetingIgnoredApps ?? new List<string>())
             .Select(NormalizeProcessName)

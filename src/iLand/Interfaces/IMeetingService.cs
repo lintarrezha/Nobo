@@ -2,8 +2,8 @@ namespace iLand.Interfaces;
 
 /// <summary>
 /// Mode rapat otomatis. Aktif saat aplikasi lain membuka mikrofon lebih dari beberapa detik (kecuali aplikasi di daftar
-/// "Ignore these apps"). Saat aktif: musik dijeda (hanya bila iLand yang menjedanya dan hanya bila diizinkan), pill peringatan
-/// iLand ditahan (kecuali yang kritis), dan island menampilkan tanda mikrofon kecil atau tombol mic.
+/// "Ignore these apps"). Saat aktif: musik dijeda (hanya bila Nobo yang menjedanya dan hanya bila diizinkan), pill peringatan
+/// Nobo ditahan (kecuali yang kritis), dan island menampilkan tanda mikrofon kecil atau tombol mic.
 ///
 /// Mengikuti AppSettings.MeetingModeEnabled (MATI bawaan). Mati = pemantau mikrofon dihentikan sepenuhnya.
 /// Hanya status pemakaian dan nama proses yang dibaca. Tidak pernah audio.

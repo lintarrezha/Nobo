@@ -5,7 +5,7 @@
         xmlns:helpers="clr-namespace:iLand.Helpers"
         xmlns:sc="clr-namespace:iLand.Views.SettingsControls"
         xmlns:pages="clr-namespace:iLand.Views.SettingsPages"
-        Title="iLand Settings"
+        Title="Nobo Settings"
         Width="1000" Height="680"
         MinWidth="860" MinHeight="560"
         WindowStartupLocation="CenterScreen"
@@ -67,7 +67,7 @@
             </Grid.RowDefinitions>
 
             <StackPanel Grid.Row="0">
-                <TextBlock Text="iLand" Margin="10,2,0,18" FontSize="17" FontWeight="Bold"
+                <TextBlock Text="Nobo" Margin="10,2,0,18" FontSize="17" FontWeight="Bold"
                            Foreground="{DynamicResource TextPrimaryBrush}" />
                 <Grid x:Name="NavHost">
                     <!-- Pil putih dengan bayangan halus yang meluncur ke item terpilih. Posisi dan tingginya dihitung dari item yang
@@ -98,10 +98,11 @@
             <!-- Bagian bawah menu: Support dan Check for updates nonaktif sampai repositori GitHub dan halaman donasi ada
                  (sama dengan kartu di halaman General dan About), lalu versi aplikasi. -->
             <StackPanel Grid.Row="2">
-                <Button Content="Support" Style="{StaticResource SettingsSecondaryButtonStyle}" IsEnabled="False"
+                <Button Content="Support" Style="{StaticResource SettingsSecondaryButtonStyle}"
+                        IsEnabled="{x:Static helpers:AppInfo.HasDonation}" Click="Support_Click"
                         HorizontalAlignment="Stretch" Margin="0,0,0,6"
-                        ToolTip="Available after the first release" ToolTipService.ShowOnDisabled="True"
-                        AutomationProperties.Name="Support (available after the first release)" />
+                        ToolTip="Support Nobo development (opens your browser)" ToolTipService.ShowOnDisabled="True"
+                        AutomationProperties.Name="Support Nobo development" />
                 <Button Content="Check for updates" Style="{StaticResource SettingsSecondaryButtonStyle}" IsEnabled="False"
                         HorizontalAlignment="Stretch"
                         ToolTip="Available after the first release" ToolTipService.ShowOnDisabled="True"

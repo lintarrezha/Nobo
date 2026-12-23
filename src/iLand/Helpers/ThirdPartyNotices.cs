@@ -13,7 +13,7 @@ public sealed record ThirdPartyNotice(string Name, string Version, string Licens
 }
 
 /// <summary>
-/// Paket NuGet yang dipakai iLand (langsung dan turunan), dibaca dari obj/project.assets.json saat Tahap D ditulis.
+/// Paket NuGet yang dipakai Nobo (langsung dan turunan), dibaca dari obj/project.assets.json saat Tahap D ditulis.
 /// PERBARUI daftar ini setiap kali versi paket di iLand.csproj berubah atau paket ditambah.
 /// Baris dikelompokkan per proyek. Lisensi diverifikasi untuk paket utama tiap kelompok (lihat catatan di bawah).
 /// </summary>

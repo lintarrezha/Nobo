@@ -17,14 +17,14 @@ public static class AppInfo
     /// <summary>Pemilik repositori GitHub, contoh: "namaakun". Kosong = fitur GitHub nonaktif.</summary>
     public const string GitHubOwner = "";
 
-    /// <summary>Nama repositori GitHub, contoh: "iLand". Kosong = fitur GitHub nonaktif.</summary>
+    /// <summary>Nama repositori GitHub, contoh: "Nobo". Kosong = fitur GitHub nonaktif.</summary>
     public const string GitHubRepository = "";
 
     /// <summary>Alamat situs proyek (https://...). Kosong = tautan nonaktif.</summary>
     public const string WebsiteUrl = "";
 
     /// <summary>Alamat halaman donasi (https://...). Kosong = tombol nonaktif.</summary>
-    public const string DonationUrl = "";
+    public const string DonationUrl = "https://sociabuzz.com/lintarrezha/tribe";
     // =======================
 
     public static string Version { get; } =
@@ -63,7 +63,7 @@ public static class AppInfo
         }
 
         string body =
-            $"**iLand version:** {Version}\n" +
+            $"**Nobo version:** {Version}\n" +
             $"**Windows:** {WindowsVersion}\n\n" +
             "**What happened?**\n\n\n" +
             "**What did you expect to happen?**\n\n\n" +

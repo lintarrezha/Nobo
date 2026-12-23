@@ -12,7 +12,7 @@ namespace iLand.Services;
 public sealed class StartupService : IStartupService
 {
     private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string ValueName = "iLand";
+    private const string ValueName = "Nobo";
 
     private readonly ILogger<StartupService> _logger;
 

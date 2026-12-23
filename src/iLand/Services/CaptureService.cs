@@ -1,4 +1,5 @@
 using System.IO;
+using System.Runtime;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Media;
@@ -14,7 +15,7 @@ using Microsoft.Extensions.Logging;
 namespace iLand.Services;
 
 /// <summary>
-/// Mengambil screenshot (layar penuh, area, jendela), menyimpannya ke Pictures\iLand, dan menyalinnya
+/// Mengambil screenshot (layar penuh, area, jendela), menyimpannya ke Pictures\Nobo, dan menyalinnya
 /// ke clipboard. Gambar hanya disimpan atas perintah pengguna dan tidak pernah dikirim ke mana pun.
 ///
 /// Untuk area dan jendela, layar "dibekukan" dulu (diambil sebelum overlay tampil), jadi hasilnya
@@ -29,6 +30,7 @@ public sealed class CaptureService : ICaptureService
     private readonly ILogger<CaptureService> _logger;
     private readonly IMonitorService _monitorService;
     private readonly INotificationService _notificationService;
+    private readonly ISettingsService _settingsService;
     private readonly Dispatcher _uiDispatcher;
 
     private bool _isCapturing;
@@ -39,11 +41,13 @@ public sealed class CaptureService : ICaptureService
         ILogger<CaptureService> logger,
         IMonitorService monitorService,
         INotificationService notificationService,
+        ISettingsService settingsService,
         IHotkeyService hotkeyService)
     {
         _logger = logger;
         _monitorService = monitorService;
         _notificationService = notificationService;
+        _settingsService = settingsService;
         _uiDispatcher = Dispatcher.CurrentDispatcher;
 
         // Pintasan ditangani setelah callback Windows selesai (bukan di dalamnya),
@@ -129,6 +133,7 @@ public sealed class CaptureService : ICaptureService
         finally
         {
             _isCapturing = false;
+            ScheduleMemoryRelease();
         }
     }
 
@@ -148,6 +153,37 @@ public sealed class CaptureService : ICaptureService
         BitmapSource swatch = BitmapSource.Create(size, size, 96, 96, PixelFormats.Bgr32, null, pixels, size * 4);
         swatch.Freeze();
         return swatch;
+    }
+
+    // ---- Melepas memori setelah pengambilan layar ----
+
+    // Gambar layar penuh (puluhan MB) tidak lagi dipakai begitu screenshot atau pemilih warna selesai, tetapi memorinya baru
+    // kembali setelah pembersihan memori berikutnya, yang bisa lama. Maka sekali setelah pengambilan selesai (ditunda 2 detik agar
+    // tidak mengganggu animasi notifikasi), dilakukan satu pembersihan. Tidak berulang: pengambilan beruntun hanya memicu satu kali.
+    private const int MemoryReleaseDelayMs = 2000;
+
+    private DispatcherTimer? _memoryReleaseTimer;
+
+    private void ScheduleMemoryRelease()
+    {
+        if (_memoryReleaseTimer is null)
+        {
+            _memoryReleaseTimer = new DispatcherTimer(DispatcherPriority.Background, _uiDispatcher)
+            {
+                Interval = TimeSpan.FromMilliseconds(MemoryReleaseDelayMs)
+            };
+            _memoryReleaseTimer.Tick += (_, _) =>
+            {
+                _memoryReleaseTimer!.Stop();
+                GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;
+                GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+                GC.WaitForPendingFinalizers();
+                GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+            };
+        }
+
+        _memoryReleaseTimer.Stop();
+        _memoryReleaseTimer.Start();
     }
 
     // ---- Alur umum ----
@@ -181,6 +217,7 @@ public sealed class CaptureService : ICaptureService
         finally
         {
             _isCapturing = false;
+            ScheduleMemoryRelease();
         }
     }
 
@@ -243,12 +280,36 @@ public sealed class CaptureService : ICaptureService
         }
     }
 
+    // Folder pilihan pengguna (Settings, Capture). Kosong atau tidak bisa dipakai (drive dicabut, tidak ada izin) = folder bawaan,
+    // jadi screenshot tidak pernah hilang hanya karena folder pilihan bermasalah.
+    private string ResolveScreenshotFolder()
+    {
+        string defaultFolder = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Nobo");
+
+        string custom = _settingsService.Current.ScreenshotFolder;
+        if (string.IsNullOrWhiteSpace(custom))
+        {
+            return defaultFolder;
+        }
+
+        try
+        {
+            Directory.CreateDirectory(custom);
+            return custom;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Custom screenshot folder is not available, using the default folder");
+            return defaultFolder;
+        }
+    }
+
     private string? SaveToPictures(BitmapSource image)
     {
         try
         {
-            string folder = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "iLand");
+            string folder = ResolveScreenshotFolder();
             Directory.CreateDirectory(folder);
 
             // Nama file tidak boleh mengandung ":", jadi jam memakai titik.

@@ -62,7 +62,7 @@ public sealed class MediaService : IMediaService, IDisposable
         }
         catch (Exception ex)
         {
-            // Tidak fatal: iLand tetap berjalan, hanya tanpa fitur musik.
+            // Tidak fatal: Nobo tetap berjalan, hanya tanpa fitur musik.
             _logger.LogWarning(ex, "Media session manager is not available");
         }
     }

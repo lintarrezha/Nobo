@@ -15,9 +15,9 @@ namespace iLand.Services;
 ///
 /// Saat aktif:
 /// - Musik dijeda lewat SMTC HANYA bila diizinkan di Settings dan sedang diputar. Setelah rapat selesai musik dilanjutkan
-///   HANYA bila iLand yang menjedanya, pemutar masih dalam keadaan jeda, dan lagunya masih sama. Bila pengguna menekan play atau
-///   mengganti lagu selama rapat, iLand tidak melanjutkan apa pun.
-/// - Overlay peringatan iLand ditahan (IOverlayService.IsMeetingMode), kecuali yang kritis.
+///   HANYA bila Nobo yang menjedanya, pemutar masih dalam keadaan jeda, dan lagunya masih sama. Bila pengguna menekan play atau
+///   mengganti lagu selama rapat, Nobo tidak melanjutkan apa pun.
+/// - Overlay peringatan Nobo ditahan (IOverlayService.IsMeetingMode), kecuali yang kritis.
 /// - Mikrofon default sistem dipantau (hanya selama rapat) agar tombol mic di island tersinkron bila diubah dari luar.
 ///
 /// Hanya aktif bila MeetingModeEnabled menyala (MATI bawaan). Mati = pemantau mikrofon dihentikan dan semua dilepas.

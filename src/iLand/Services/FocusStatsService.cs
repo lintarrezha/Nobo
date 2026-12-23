@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 namespace iLand.Services;
 
 /// <summary>
-/// Menyimpan hitungan sesi fokus per hari di %APPDATA%\iLand\timer-stats.json.
+/// Menyimpan hitungan sesi fokus per hari di %APPDATA%\Nobo\timer-stats.json.
 /// Isi file hanya tanggal lokal (yyyy-MM-dd) dan satu angka. File rusak atau hilang berarti hitungan 0.
 /// settings.json tidak disentuh, jadi settings.json lama tetap terbaca.
 /// </summary>

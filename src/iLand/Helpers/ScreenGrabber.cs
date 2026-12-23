@@ -22,8 +22,6 @@ public static class ScreenGrabber
             return null;
         }
 
-        byte[] pixels = new byte[width * height * 4];
-
         IntPtr screenDc = NativeMethods.GetDC(IntPtr.Zero);
         if (screenDc == IntPtr.Zero)
         {
@@ -33,6 +31,9 @@ public static class ScreenGrabber
         IntPtr memoryDc = IntPtr.Zero;
         IntPtr bitmap = IntPtr.Zero;
         IntPtr previousBitmap = IntPtr.Zero;
+
+        // Piksel ditulis langsung ke memori WriteableBitmap (satu salinan saja), tanpa array perantara seukuran layar.
+        WriteableBitmap? result = null;
 
         try
         {
@@ -64,8 +65,24 @@ public static class ScreenGrabber
                 biCompression = 0
             };
 
-            int lines = NativeMethods.GetDIBits(
-                memoryDc, bitmap, 0, (uint)height, pixels, ref header, NativeMethods.DIB_RGB_COLORS);
+            // Bgr32: byte alpha dari GDI selalu 0, jadi diabaikan (kalau tidak, gambar jadi transparan).
+            result = new WriteableBitmap(width, height, 96, 96, PixelFormats.Bgr32, null);
+            result.Lock();
+            int lines;
+            try
+            {
+                lines = NativeMethods.GetDIBitsToBuffer(
+                    memoryDc, bitmap, 0, (uint)height, result.BackBuffer, ref header, NativeMethods.DIB_RGB_COLORS);
+                if (lines == height)
+                {
+                    result.AddDirtyRect(new Int32Rect(0, 0, width, height));
+                }
+            }
+            finally
+            {
+                result.Unlock();
+            }
+
             if (lines != height)
             {
                 return null;
@@ -89,9 +106,12 @@ public static class ScreenGrabber
             NativeMethods.ReleaseDC(IntPtr.Zero, screenDc);
         }
 
-        // Bgr32: byte alpha dari GDI selalu 0, jadi diabaikan (kalau tidak, gambar jadi transparan).
-        BitmapSource image = BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgr32, null, pixels, width * 4);
-        image.Freeze();
-        return image;
+        if (result is null)
+        {
+            return null;
+        }
+
+        result.Freeze(); // bitmap beku aman dipakai antar thread
+        return result;
     }
 }

@@ -3,7 +3,7 @@
                     xmlns:helpers="clr-namespace:iLand.Helpers">
 
     <!--
-        Ikon dan gaya navigasi iLand. Semua ikon digambar sendiri (garis tipis berujung bulat)
+        Ikon dan gaya navigasi Nobo. Semua ikon digambar sendiri (garis tipis berujung bulat)
         pada kanvas 24 x 24, jadi tidak bergantung pada font apa pun.
         Catatan: file ini memakai DynamicResource untuk warna dari Theme.xaml karena
         dimuat sebagai dictionary terpisah.

@@ -93,7 +93,7 @@ public sealed class ClipboardService : IClipboardService, IDisposable
     private void StartListening()
     {
         // "Message-only window": window tak terlihat yang hanya menerima pesan (pola yang sama dengan HotkeyService).
-        var parameters = new HwndSourceParameters("iLand.ClipboardWindow")
+        var parameters = new HwndSourceParameters("Nobo.ClipboardWindow")
         {
             ParentWindow = NativeMethods.HWND_MESSAGE,
             WindowStyle = 0

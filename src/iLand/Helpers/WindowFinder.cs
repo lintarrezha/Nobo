@@ -20,7 +20,7 @@ public static class WindowFinder
 
     /// <summary>
     /// Mengembalikan ukuran (piksel layar) jendela teratas di titik (x, y),
-    /// atau null jika tidak ada. Window iLand sendiri diabaikan.
+    /// atau null jika tidak ada. Window Nobo sendiri diabaikan.
     /// </summary>
     public static Rect? GetWindowBoundsAt(int x, int y)
     {

@@ -22,7 +22,7 @@ public static class WindowStyleHelper
 
     /// <summary>
     /// Mengatur apakah window ikut terekam saat layar di-capture (screenshot, rekaman layar, screen share).
-    /// exclude = true  : window TIDAK ikut terekam. Dipakai agar iLand bisa "melihat" apa yang ada di
+    /// exclude = true  : window TIDAK ikut terekam. Dipakai agar Nobo bisa "melihat" apa yang ada di
     ///                   belakangnya tanpa melihat dirinya sendiri.
     /// exclude = false : window terekam seperti biasa.
     /// Butuh Windows 10 versi 2004 (build 19041) atau lebih baru. Mengembalikan false jika Windows menolak perintahnya.

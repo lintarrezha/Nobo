@@ -8,7 +8,6 @@
                 <!-- Warna dan style bersama untuk island dan Settings -->
                 <ResourceDictionary Source="Resources/Theme.xaml" />
                 <ResourceDictionary Source="Resources/Navigation.xaml" />
-                <ResourceDictionary Source="Resources/Controls.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

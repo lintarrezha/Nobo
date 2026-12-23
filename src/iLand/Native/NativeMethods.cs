@@ -97,7 +97,7 @@ internal static class NativeMethods
         int idObject, int idChild, uint dwEventThread, uint dwmsEventTime);
 
     public const uint WINEVENT_OUTOFCONTEXT = 0x0000;
-    public const uint WINEVENT_SKIPOWNPROCESS = 0x0002; // abaikan event dari window iLand sendiri
+    public const uint WINEVENT_SKIPOWNPROCESS = 0x0002; // abaikan event dari window Nobo sendiri
 
     public const uint EVENT_SYSTEM_FOREGROUND = 0x0003;
     public const uint EVENT_SYSTEM_MINIMIZESTART = 0x0016;
@@ -274,6 +274,13 @@ internal static class NativeMethods
         IntPtr hdc, IntPtr hbm, uint start, uint cLines,
         byte[] lpvBits, ref BitmapInfoHeader lpbmi, uint usage);
 
+    // GetDIBits yang sama, tetapi menulis ke buffer yang sudah ada (misalnya BackBuffer milik WriteableBitmap).
+    // Dengan ini tidak perlu array byte[] perantara seukuran satu layar penuh (puluhan MB di Large Object Heap).
+    [DllImport("gdi32.dll", EntryPoint = "GetDIBits")]
+    public static extern int GetDIBitsToBuffer(
+        IntPtr hdc, IntPtr hbm, uint start, uint cLines,
+        IntPtr lpvBits, ref BitmapInfoHeader lpbmi, uint usage);
+
     [DllImport("gdi32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool DeleteObject(IntPtr ho);
@@ -371,7 +378,7 @@ internal static class NativeMethods
     // Status Caps Lock (hanya status toggle, bukan pembacaan ketikan)
     // ===================================================================
 
-    /// <summary>Kode tombol virtual Caps Lock. Satu-satunya tombol yang dibaca iLand lewat GetKeyState.</summary>
+    /// <summary>Kode tombol virtual Caps Lock. Satu-satunya tombol yang dibaca Nobo lewat GetKeyState.</summary>
     public const int VK_CAPITAL = 0x14;
 
     /// <summary>Status satu tombol. Bit rendah hasilnya = status toggle (untuk Caps Lock: menyala atau mati).</summary>

@@ -13,7 +13,7 @@ namespace iLand.Services;
 /// Menanyakan ke GitHub apakah ada rilis yang lebih baru: satu permintaan GET ke
 /// https://api.github.com/repos/{owner}/{repo}/releases/latest (REST API resmi GitHub, tanpa akun atau token).
 ///
-/// Yang dikirim: hanya permintaan HTTP biasa dengan header User-Agent "iLand/{versi}" (GitHub mewajibkan User-Agent)
+/// Yang dikirim: hanya permintaan HTTP biasa dengan header User-Agent "Nobo/{versi}" (GitHub mewajibkan User-Agent)
 /// dan Accept "application/vnd.github+json". GitHub tentu melihat alamat IP Anda seperti pada situs web mana pun.
 /// Tidak ada data pribadi, tidak ada ID perangkat, dan tidak ada isi log.
 /// Hanya dijalankan saat tombol ditekan. Tanpa token, GitHub membatasi sekitar 60 permintaan per jam per alamat IP.
@@ -36,7 +36,7 @@ public sealed class UpdateCheckService : IUpdateCheckService
 
         // Dibuat per pengecekan: jarang dipakai, jadi tidak ada koneksi yang menggantung di memori.
         using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd($"iLand/{AppInfo.Version}");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd($"Nobo/{AppInfo.Version}");
         client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
 
         try

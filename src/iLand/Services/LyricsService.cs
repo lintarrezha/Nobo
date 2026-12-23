@@ -26,7 +26,7 @@ public sealed class LyricsService : ILyricsService, IDisposable
     private const string ApiBase = "https://lrclib.net/api";
 
     // Tautan proyek untuk header User-Agent (LRCLIB menganjurkan nama, versi, dan tautan).
-    // Isi setelah nama repositori GitHub final. Selama kosong, yang dikirim hanya "iLand/versi".
+    // Isi setelah nama repositori GitHub final. Selama kosong, yang dikirim hanya "Nobo/versi".
     private const string ProjectUrl = "";
 
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(5);
@@ -274,7 +274,7 @@ public sealed class LyricsService : ILyricsService, IDisposable
                 };
 
                 string version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "0";
-                string userAgent = ProjectUrl.Length > 0 ? $"iLand/{version} (+{ProjectUrl})" : $"iLand/{version}";
+                string userAgent = ProjectUrl.Length > 0 ? $"Nobo/{version} (+{ProjectUrl})" : $"Nobo/{version}";
                 client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", userAgent);
                 client.DefaultRequestHeaders.TryAddWithoutValidation("Accept", "application/json");
 

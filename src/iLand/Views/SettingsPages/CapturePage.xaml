@@ -12,6 +12,21 @@
 
     <sc:SettingsPageLayout Title="Capture" Subtitle="Screenshots and screen recordings.">
         <StackPanel>
+                <TextBlock Text="Screenshots" Style="{DynamicResource SettingsSectionTitle}" />
+                <Border Style="{DynamicResource SettingsCard}">
+                    <StackPanel>
+                    <sc:SettingsRow Title="Screenshot folder" Description="{Binding ScreenshotFolderText}">
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="Choose..." Style="{DynamicResource SettingsSecondaryButtonStyle}"
+                                    Command="{Binding ChooseScreenshotFolderCommand}" Margin="0,0,8,0"
+                                    AutomationProperties.Name="Choose screenshot folder" />
+                            <Button Content="Reset" Style="{DynamicResource SettingsSecondaryButtonStyle}"
+                                    Command="{Binding ResetScreenshotFolderCommand}"
+                                    AutomationProperties.Name="Reset screenshot folder to default" />
+                        </StackPanel>
+                    </sc:SettingsRow>
+                    </StackPanel>
+                </Border>
                 <TextBlock Text="Screen recording audio" Style="{DynamicResource SettingsSectionTitle}" />
                 <Border Style="{DynamicResource SettingsCard}">
                     <StackPanel>
@@ -36,7 +51,7 @@
                     </StackPanel>
                 </Border>
                 <TextBlock Style="{DynamicResource SettingsRowDescription}" Margin="4,12,0,0"
-                           Text="Screenshots are saved to Pictures\iLand and recordings to Videos\Captures. The audio choices apply to the next recording." />
+                           Text="Screenshots are saved to the folder above and recordings to Videos\Captures. The audio choices apply to the next recording." />
         </StackPanel>
     </sc:SettingsPageLayout>
 </UserControl>

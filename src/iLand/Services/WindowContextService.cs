@@ -394,7 +394,7 @@ public sealed class WindowContextService : IWindowContextService, IDisposable
         NativeMethods.GetWindowThreadProcessId(hwnd, out uint processId);
         if (processId == _ownProcessId)
         {
-            return false; // window iLand sendiri
+            return false; // window Nobo sendiri
         }
 
         // "Cloaked" = window ada tetapi disembunyikan Windows (misalnya di desktop virtual lain).

@@ -35,13 +35,13 @@
             <Border Style="{DynamicResource SettingsCard}">
                 <StackPanel>
                     <sc:SettingsRow Title="Meeting mode"
-                                    Description="When another app keeps your microphone open for a few seconds, iLand switches to meeting mode. It holds its own alerts, shows a small microphone mark on the island, and can pause your music. iLand only sees which app has the microphone open. It never listens to audio. A meeting in a browser shows up as the browser itself. Off by default.">
+                                    Description="When another app keeps your microphone open for a few seconds, Nobo switches to meeting mode. It holds its own alerts, shows a small microphone mark on the island, and can pause your music. Nobo only sees which app has the microphone open. It never listens to audio. A meeting in a browser shows up as the browser itself. Off by default.">
                         <CheckBox Style="{DynamicResource SettingsToggleStyle}" IsChecked="{Binding MeetingModeEnabled}"
                                   AutomationProperties.Name="Meeting mode" />
                     </sc:SettingsRow>
                     <Border Style="{DynamicResource SettingsDivider}" />
                     <sc:SettingsRow Title="Pause music during meetings"
-                                    Description="Pause the music when a meeting starts. It resumes after the meeting only if iLand paused it, nothing else was played, and the song is still the same.">
+                                    Description="Pause the music when a meeting starts. It resumes after the meeting only if Nobo paused it, nothing else was played, and the song is still the same.">
                         <CheckBox Style="{DynamicResource SettingsToggleStyle}" IsChecked="{Binding MeetingPauseMedia}"
                                   AutomationProperties.Name="Pause music during meetings" />
                     </sc:SettingsRow>
@@ -114,7 +114,7 @@
             <Border Style="{DynamicResource SettingsCard}">
                 <StackPanel>
                     <sc:SettingsRow Title="Volume &amp; brightness on island"
-                                    Description="Show a short bar on the island when the volume or brightness changes. The bar appears only when the value really changes, so it does not show when you press a key at the lowest or highest level. Windows still shows its own volume bar too, and iLand cannot hide it. Brightness works only on a laptop's built-in screen.">
+                                    Description="Show a short bar on the island when the volume or brightness changes. The bar appears only when the value really changes, so it does not show when you press a key at the lowest or highest level. Windows still shows its own volume bar too, and Nobo cannot hide it. Brightness works only on a laptop's built-in screen.">
                         <CheckBox Style="{DynamicResource SettingsToggleStyle}" IsChecked="{Binding ShowVolumeBrightnessOverlay}"
                                   AutomationProperties.Name="Volume and brightness on island" />
                     </sc:SettingsRow>
@@ -126,13 +126,13 @@
                     </sc:SettingsRow>
                     <Border Style="{DynamicResource SettingsDivider}" />
                     <sc:SettingsRow Title="Bluetooth device connected"
-                                    Description="Show the device name when paired headphones, earbuds, or speakers connect. iLand only reads which paired devices are connected. It does not scan for nearby devices or read battery levels.">
+                                    Description="Show the device name when paired headphones, earbuds, or speakers connect. Nobo only reads which paired devices are connected. It does not scan for nearby devices or read battery levels.">
                         <CheckBox Style="{DynamicResource SettingsToggleStyle}" IsChecked="{Binding BluetoothConnectedOverlay}"
                                   AutomationProperties.Name="Bluetooth device connected" />
                     </sc:SettingsRow>
                     <Border Style="{DynamicResource SettingsDivider}" />
                     <sc:SettingsRow Title="Caps Lock indicator"
-                                    Description="Show a small badge when Caps Lock turns on or off. iLand only checks whether Caps Lock is on. It never records what you type. Off by default.">
+                                    Description="Show a small badge when Caps Lock turns on or off. Nobo only checks whether Caps Lock is on. It never records what you type. Off by default.">
                         <CheckBox Style="{DynamicResource SettingsToggleStyle}" IsChecked="{Binding CapsLockOverlay}"
                                   AutomationProperties.Name="Caps Lock indicator" />
                     </sc:SettingsRow>

@@ -62,7 +62,7 @@ public sealed class HotkeyService : IHotkeyService, IDisposable
         }
 
         // "Message-only window": window tak terlihat yang hanya menerima pesan.
-        var parameters = new HwndSourceParameters("iLand.HotkeyWindow")
+        var parameters = new HwndSourceParameters("Nobo.HotkeyWindow")
         {
             ParentWindow = NativeMethods.HWND_MESSAGE,
             WindowStyle = 0

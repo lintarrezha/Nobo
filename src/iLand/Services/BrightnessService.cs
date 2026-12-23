@@ -223,7 +223,7 @@ public sealed class BrightnessService : IBrightnessService
         {
             if (!_attached)
             {
-                _logger.LogInformation("Brightness event {Percent} ignored: not attached", percent);
+                _logger.LogDebug("Brightness event {Percent} ignored: not attached", percent);
                 return;
             }
 
@@ -232,12 +232,12 @@ public sealed class BrightnessService : IBrightnessService
             {
                 if (_writing || _pendingPercent >= 0)
                 {
-                    _logger.LogInformation("Brightness event {Percent} ignored: own write in progress", percent);
+                    _logger.LogDebug("Brightness event {Percent} ignored: own write in progress", percent);
                     return;
                 }
             }
 
-            _logger.LogInformation("Brightness event {Percent} accepted", percent);
+            _logger.LogDebug("Brightness event {Percent} accepted", percent);
             Percent = percent;
             Changed?.Invoke(this, EventArgs.Empty);
         }));

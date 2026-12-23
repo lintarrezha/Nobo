@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 namespace iLand.Services;
 
 /// <summary>
-/// Menyimpan daftar tugas di %APPDATA%\iLand\todos.json.
+/// Menyimpan daftar tugas di %APPDATA%\Nobo\todos.json.
 /// Semua data hanya ada di komputer pengguna dan tidak dikirim ke mana pun.
 /// </summary>
 public sealed class TodoService : ITodoService

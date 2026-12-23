@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 namespace iLand.Services;
 
 /// <summary>
-/// Ikon iLand di system tray (pojok kanan bawah) beserta menu klik kanannya.
+/// Ikon Nobo di system tray (pojok kanan bawah) beserta menu klik kanannya.
 /// Memakai package H.NotifyIcon.Wpf karena WPF tidak punya tray icon bawaan.
 /// </summary>
 public sealed class TrayService : ITrayService, IDisposable
@@ -31,13 +31,13 @@ public sealed class TrayService : ITrayService, IDisposable
 
         _taskbarIcon = new TaskbarIcon
         {
-            ToolTipText = "iLand",
-            IconSource = new BitmapImage(new Uri("pack://application:,,,/Assets/iLand.ico")),
+            ToolTipText = "Nobo",
+            IconSource = new BitmapImage(new Uri("pack://application:,,,/Assets/Nobo.ico")),
             ContextMenu = BuildMenu()
         };
 
         // Icon dibuat lewat kode (bukan XAML), jadi harus dibuat paksa.
-        // Parameter false = jangan aktifkan "efficiency mode" karena iLand punya window sendiri.
+        // Parameter false = jangan aktifkan "efficiency mode" karena Nobo punya window sendiri.
         _taskbarIcon.ForceCreate(false);
 
         _logger.LogInformation("Tray icon created");

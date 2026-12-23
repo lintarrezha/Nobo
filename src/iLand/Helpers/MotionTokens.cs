@@ -4,7 +4,7 @@ using System.Windows.Media.Animation;
 namespace iLand.Helpers;
 
 /// <summary>
-/// SATU-SATUNYA tempat durasi dan kurva gerak iLand. Untuk menyetel rasa gerak, ubah angkanya di sini saja.
+/// SATU-SATUNYA tempat durasi dan kurva gerak Nobo. Untuk menyetel rasa gerak, ubah angkanya di sini saja.
 ///
 /// TABEL GERAK (durasi dasar pada pengali 1.0):
 /// ┌──────────────────────────────────┬────────┬───────────────────────────────────────────────┐

@@ -7,7 +7,7 @@ namespace iLand.Interfaces;
 /// Menyalakan dan mematikan tidak punya API resmi. Satu-satunya cara tanpa membuka Settings adalah mengubah
 /// ambang otomatis di baterai (SUB_ENERGYSAVER / ESBATTTHRESHOLD, 0 = tidak pernah, 100 = selalu) di paket daya aktif:
 /// menyalakan = ambang 100, mematikan = mengembalikan nilai asli pengguna. Efeknya hanya saat di baterai.
-/// Nilai asli disimpan di settings.json (BatterySaverOriginalThreshold) agar bisa dipulihkan walau iLand tertutup mendadak.
+/// Nilai asli disimpan di settings.json (BatterySaverOriginalThreshold) agar bisa dipulihkan walau Nobo tertutup mendadak.
 /// </summary>
 public interface IBatterySaverService
 {

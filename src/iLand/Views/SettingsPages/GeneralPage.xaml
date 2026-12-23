@@ -16,7 +16,7 @@
                 <Border Style="{DynamicResource SettingsCard}">
                     <StackPanel>
                     <sc:SettingsRow Title="Start with Windows"
-                                    Description="Open iLand automatically when you sign in. No administrator rights needed.">
+                                    Description="Open Nobo automatically when you sign in. No administrator rights needed.">
                         <CheckBox Style="{DynamicResource SettingsToggleStyle}" IsChecked="{Binding StartWithWindows}" />
                     </sc:SettingsRow>
                     </StackPanel>

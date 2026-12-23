@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Membuat THIRD-PARTY-NOTICES.txt dari paket NuGet yang benar-benar dipakai iLand.
+  Membuat THIRD-PARTY-NOTICES.txt dari paket NuGet yang benar-benar dipakai Nobo.
 
 .DESCRIPTION
   Skrip ini TIDAK menebak lisensi. Ia membaca:
@@ -80,7 +80,7 @@ $needsReview = @()
 [void]$sb.AppendLine("THIRD-PARTY NOTICES")
 [void]$sb.AppendLine("===================")
 [void]$sb.AppendLine("")
-[void]$sb.AppendLine("iLand includes the third-party components listed below. Each component is")
+[void]$sb.AppendLine("Nobo includes the third-party components listed below. Each component is")
 [void]$sb.AppendLine("distributed under its own license. This file was generated from the NuGet")
 [void]$sb.AppendLine("packages used by the build (license information as declared by each package).")
 [void]$sb.AppendLine("")

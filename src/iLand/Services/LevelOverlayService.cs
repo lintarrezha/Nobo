@@ -150,7 +150,7 @@ public sealed class LevelOverlayService : ILevelOverlayService, IDisposable
     {
         if (!_brightness.IsAvailable)
         {
-            _logger.LogInformation("Level overlay: brightness changed but not available");
+            _logger.LogDebug("Level overlay: brightness changed but not available");
             return;
         }
 
@@ -164,12 +164,12 @@ public sealed class LevelOverlayService : ILevelOverlayService, IDisposable
 
         if (percent == _lastBrightness)
         {
-            _logger.LogInformation("Level overlay: brightness {Percent} same as last, skipped", percent);
+            _logger.LogDebug("Level overlay: brightness {Percent} same as last, skipped", percent);
             return;
         }
 
         _lastBrightness = percent;
-        _logger.LogInformation("Level overlay: brightness show {Percent}", percent);
+        _logger.LogDebug("Level overlay: brightness show {Percent}", percent);
 
         _overlayService.Show(new OverlayRequest(BrightnessKey, OverlayKind.Level, OverlayPriority.Level, MotionTokens.OverlayLevelMs)
         {

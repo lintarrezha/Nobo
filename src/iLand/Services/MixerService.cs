@@ -26,7 +26,7 @@ namespace iLand.Services;
 /// - Penulisan volume digabung (sekitar 30 ms): geseran cepat hanya menulis nilai terakhir.
 /// - Satu timer sekali-jalan di sisi UI hanya hidup selama ada baris yang menunggu dihapus (8 detik setelah sesi diam).
 ///
-/// Sesi dikelompokkan per nama proses (semua proses Chrome menjadi satu baris). Sesi iLand sendiri dan suara sistem diabaikan.
+/// Sesi dikelompokkan per nama proses (semua proses Chrome menjadi satu baris). Sesi Nobo sendiri dan suara sistem diabaikan.
 /// Keterbatasan: aplikasi Store kadang bersuara atas nama proses lain, sehingga nama atau ikonnya bisa meleset.
 /// </summary>
 public sealed class MixerService : ObservableObject, IMixerService, IDisposable
