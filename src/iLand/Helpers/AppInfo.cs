@@ -15,10 +15,10 @@ public static class AppInfo
 {
     // ===== ISI DI SINI =====
     /// <summary>Pemilik repositori GitHub, contoh: "namaakun". Kosong = fitur GitHub nonaktif.</summary>
-    public const string GitHubOwner = "";
+    public const string GitHubOwner = "lintarrezha";
 
     /// <summary>Nama repositori GitHub, contoh: "Nobo". Kosong = fitur GitHub nonaktif.</summary>
-    public const string GitHubRepository = "";
+    public const string GitHubRepository = "Nobo";
 
     /// <summary>Alamat situs proyek (https://...). Kosong = tautan nonaktif.</summary>
     public const string WebsiteUrl = "";
