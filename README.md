@@ -62,7 +62,7 @@ Details of what each feature reads are in [PRIVACY.md](PRIVACY.md).
 
 ## Taking screenshots of Nobo
 
-By default the island is hidden from screenshots and screen recordings, and Smart collapse depends on that. To photograph the island itself, switch off **Settings > Capture > Hide island from screenshots and recordings** temporarily. Smart collapse stops working while it is off.
+By default the island is hidden from screenshots, screen recordings and screen sharing in apps that support that. To photograph the island itself, switch off **Settings > Capture > Hide island from screenshots and recordings**. Smart collapse keeps working while it is off.
 
 ## Build from source
 
