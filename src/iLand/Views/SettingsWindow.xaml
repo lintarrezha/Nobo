@@ -95,18 +95,19 @@
                 </Grid>
             </StackPanel>
 
-            <!-- Bagian bawah menu: Support dan Check for updates nonaktif sampai repositori GitHub dan halaman donasi ada
-                 (sama dengan kartu di halaman General dan About), lalu versi aplikasi. -->
+            <!-- Bagian bawah menu: Support (aktif bila alamat donasi ada) dan Check for updates (aktif bila repositori GitHub ada;
+                 klik = pindah ke halaman General tempat pengecekan sebenarnya), lalu versi aplikasi. -->
             <StackPanel Grid.Row="2">
                 <Button Content="Support" Style="{StaticResource SettingsSecondaryButtonStyle}"
                         IsEnabled="{x:Static helpers:AppInfo.HasDonation}" Click="Support_Click"
                         HorizontalAlignment="Stretch" Margin="0,0,0,6"
                         ToolTip="Support Nobo development (opens your browser)" ToolTipService.ShowOnDisabled="True"
                         AutomationProperties.Name="Support Nobo development" />
-                <Button Content="Check for updates" Style="{StaticResource SettingsSecondaryButtonStyle}" IsEnabled="False"
+                <Button Content="Check for updates" Style="{StaticResource SettingsSecondaryButtonStyle}"
+                        IsEnabled="{x:Static helpers:AppInfo.HasRepository}" Click="CheckForUpdates_Click"
                         HorizontalAlignment="Stretch"
-                        ToolTip="Available after the first release" ToolTipService.ShowOnDisabled="True"
-                        AutomationProperties.Name="Check for updates (available after the first release)" />
+                        ToolTip="Opens General, where you can check for updates" ToolTipService.ShowOnDisabled="True"
+                        AutomationProperties.Name="Check for updates" />
                 <TextBlock Margin="10,10,0,0" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}">
                     <Run Text="Version " /><Run Text="{x:Static helpers:AppInfo.Version}" />
                 </TextBlock>

@@ -36,6 +36,24 @@ public partial class SettingsWindow : Window
         AppInfo.TryOpenUrl(AppInfo.DonationUrl);
     }
 
+    /// <summary>Tombol Check for updates di menu samping: pindah ke halaman General, tempat tombol pengecekan yang sebenarnya.</summary>
+    private void CheckForUpdates_Click(object sender, RoutedEventArgs e)
+    {
+        if (DataContext is not SettingsViewModel viewModel)
+        {
+            return;
+        }
+
+        foreach (SettingsNavItem item in viewModel.Items)
+        {
+            if (item.Page == SettingsPage.General && item.Kind == SettingsNavKind.Item)
+            {
+                viewModel.SelectedItem = item;
+                break;
+            }
+        }
+    }
+
     private void Nav_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         // Judul grup (Island) tidak pernah menjadi halaman: ViewModel langsung memindahkan pilihan ke sub-item pertama,
