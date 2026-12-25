@@ -5,7 +5,7 @@ Nobo includes the third-party components listed below. Each component is
 distributed under its own license. This file was generated from the NuGet
 packages used by the build (license information as declared by each package).
 
-Generated on: 2026-12-24
+Generated on: 2026-12-25
 
 --------------------------------------------------------------------------------
 Microsoft .NET runtime and Windows Presentation Foundation (WPF)
