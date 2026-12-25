@@ -1,0 +1,14 @@
+# Satu aturan akhir baris untuk semua orang: teks disimpan dengan LF di repo dan di folder kerja.
+# Ini juga menghilangkan peringatan "LF will be replaced by CRLF" di Windows.
+* text=auto eol=lf
+
+# Berkas biner: jangan pernah diubah akhir barisnya atau dibandingkan sebagai teks.
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.zip binary
+*.exe binary
+*.dll binary
