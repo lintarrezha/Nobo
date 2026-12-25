@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/nobo-logo.png" width="128" alt="Nobo logo"></p>
+
 # Nobo
 
 **A floating island for your Windows desktop.**
