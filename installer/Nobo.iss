@@ -41,6 +41,10 @@ CloseApplications=no
 OutputDir=..\artifacts\installer
 OutputBaseFilename=NoboSetup
 SetupIconFile=..\src\iLand\Assets\Nobo.ico
+; Gambar wizard (halaman Welcome dan Finished). Setup memilih ukuran yang paling cocok dengan DPI layar.
+WizardImageFile=wizard\wizard-large-100.bmp,wizard\wizard-large-125.bmp,wizard\wizard-large-150.bmp
+; Gambar kecil di pojok kanan atas halaman lain. Satu berkas saja, supaya tidak ikut melar.
+WizardSmallImageFile=wizard\wizard-small.bmp
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName}
 Compression=lzma2/max
